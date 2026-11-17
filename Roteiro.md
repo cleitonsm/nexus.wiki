@@ -1,0 +1,72 @@
+# Roteiro
+
+O Nexus avança em **ciclos**. Cada ciclo é planejado em documentos versionados e cada entrega passa por uma SPEC aprovada antes do código (ver [[Processo de Desenvolvimento]]). Esta página mostra o caminho percorrido e o que está à frente.
+
+> Os itens de "Próximos passos" e "Ciclo 2" são **candidatos** levantados nas validações e na gestão de riscos. Não têm data comprometida: cada um vira SPEC quando o autor decidir priorizá-lo.
+
+## Linha do tempo
+
+```mermaid
+timeline
+    title Nexus
+    MVP : Fundação documental e ADRs : Docker Compose : Domínio e persistência : Ingestão e RAG : LangGraph : Angular + NgRx : E2E do MVP
+    Evolução RAG Enterprise (out/2026) : SPEC-001 Avaliação e linha de base : SPEC-002 Recuperação semântica : SPEC-003 Híbrida, reranking e citações : SPEC-004 Keycloak e acesso por grupos : SPEC-005 Ingestão assíncrona e ciclo de vida : SPEC-006 Operação e governança : Validação final rc8/rc9
+    Evolução do produto (out-nov/2026) : SPEC-010 a 017 Navegação, tema, normativos, chaves de LLM, exclusão, barra lateral, acesso rápido, edição : SPEC-018 Resumidor de documentos
+    DevOps com GenAI (nov/2026) : ADR 0015 Nexus DevOps (proposta)
+    Ciclo 2 : Desempenho da indexação : Arquitetura e manutenção : Lacunas aceitas
+```
+
+## Concluído
+
+### MVP
+Criar assistente → enviar documentos → conversar com respostas ancoradas no conteúdo → retomar o histórico. Plano: [`plano-incremental.md`](https://github.com/cleitonsm/nexus/blob/main/docs/plano-incremental.md) (etapas 1 a 8).
+
+### Evolução RAG Enterprise
+De "demonstrar que funciona" para "poder ser adotado por uma organização". Seis fases (SPEC-001 a 006) mais endurecimento e robustez (SPEC-007 a 009), validadas na campanha final:
+- `validacao-final-rc8` (2026-10-24): V0 a V8 aprovadas;
+- `validacao-final-rc9` (2026-10-25): cobertura de 95%, Angular 20 e E2E aprovados.
+
+Resultado: 86 requisitos verificados, 84 aprovados, RNF-02 como limitação aceita e RNF-11 com ressalva. Ver [`plano-de-conclusao.md`](https://github.com/cleitonsm/nexus/blob/main/docs/plano-de-conclusao.md) e o [RESUMO da validação](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-10-24-rc8/RESUMO-validacao-final.md).
+
+### Evolução do produto
+| SPEC | Entrega |
+|---|---|
+| 010 | Navegação da barra lateral e menu de Administração |
+| 011 | Tema de login do Keycloak no padrão visual do Nexus |
+| 012 | Dispositivos normativos (artigos, incisos) na recuperação e formato da resposta |
+| 013 | Várias chaves de LLM; modelo e parâmetros de recuperação por assistente |
+| 014 | Exclusão de assistente com a base vetorial e modal de confirmação padrão |
+| 015 | Barra lateral compacta com ícones e tooltips |
+| 016 | Acesso rápido a assistentes na tela inicial |
+| 017 | Edição de nome, descrição e prompt do assistente |
+| 018 | Resumidor de documentos (assistente de sistema e documento pessoal) |
+
+### Nexus DevOps (GenAI no CI/CD)
+Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes e analisa alertas de observabilidade. A IA **só comenta, nunca bloqueia**. Entregue nos PRs #18 e #22; a [ADR 0015](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0015-genai-no-pipeline-de-ci-cd.md) está **proposta**, aguardando aprovação.
+
+## Próximos passos (fechar o que está aberto)
+
+1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps.
+2. **Fechar as ressalvas da SPEC-018** quando houver crédito no provedor de LLM: nova medição do RNF-40 com resumos em paralelo (D44), avaliação de não regressão (`scripts/eval.ps1`) e o CT-152 manual.
+3. **Validar a SPEC-010** no Docker e no E2E para marcá-la como Implementada.
+4. **Testes manuais e adiados**: CT-112 (OpenAI e Gemini reais, SPEC-013), CT-122 (E2E da barra lateral, SPEC-015), CT-138 (edição do assistente, SPEC-017).
+5. **Continuação da SPEC-012**: decisões D11 a D13.
+6. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
+
+## Ciclo 2 (candidatos)
+
+| Tema | Candidato | Origem |
+|---|---|---|
+| Desempenho | Indexação mais rápida em CPU: fragmentação sem recontagem de tokens, modelo de embedding otimizado (ONNX/quantizado) ou GPU | RNF-02, PC-D11, riscos R10 e R24 |
+| Arquitetura | Colocar o LangGraph atrás de uma porta, tirando o import da camada de aplicação | RNF-11, risco R23 |
+| Manutenção | Acompanhar o fim de suporte do Angular 20 | Risco R22, PC-D12 |
+| Ingestão | Extrair tabelas de PDF com estrutura | D11 da SPEC-005 |
+| Governança | Limite de uso atômico | C2 |
+| Operação | Backup replicado fora do host; `/metrics` protegido fora do ambiente local | D5 da SPEC-006, C9 |
+| Curadoria | Tela de versões substituídas de documentos | D5 da SPEC-005 |
+| Qualidade | Recalibrar a nota mínima de relevância com o conjunto ampliado e dados reais | README, Limitações |
+| Interface | Migrar a confirmação inline de exclusão de documentos para o modal padrão | SPEC-014 |
+
+## Como propor um item
+
+Abra uma [issue](https://github.com/cleitonsm/nexus/issues) descrevendo o problema (não a solução). Se priorizado, o item ganha uma SPEC em `docs/especificacao/specs/` e entra nesta página.
