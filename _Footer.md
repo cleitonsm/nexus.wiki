@@ -1,0 +1,1 @@
+Fonte de verdade: os documentos versionados em [`docs/`](https://github.com/cleitonsm/nexus/tree/main/docs). Ao mudar uma SPEC, ADR ou o status de uma entrega, atualize também a página correspondente desta wiki.
