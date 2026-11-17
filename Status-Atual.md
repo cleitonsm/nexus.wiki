@@ -1,0 +1,89 @@
+# Status Atual
+
+**Atualizado em 2026-11-17** · `main` em `25ce8b1` (merge do PR #22)
+
+## Resumo
+
+| Área | Situação |
+|---|---|
+| MVP | ✅ Concluído |
+| Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
+| Evolução do produto (SPEC-010 a 018) | 🟢 8 implementadas · 🟡 1 aprovada, validação pendente |
+| Nexus DevOps (ADR 0015) | 🟡 Em uso; ADR proposta, aguardando aprovação |
+| CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend |
+
+## Especificações
+
+| SPEC | Tema | Status | Pendências |
+|---|---|---|---|
+| [001](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-001-avaliacao-e-linha-de-base.md) | Avaliação e linha de base | ✅ Implementada | — |
+| [002](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-002-recuperacao-semantica.md) | Recuperação semântica | ✅ Implementada | — |
+| [003](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-003-busca-hibrida-reranking-citacoes.md) | Busca híbrida, reranking e citações | ✅ Implementada | — |
+| [004](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-004-autenticacao-e-controle-de-acesso.md) | Autenticação e controle de acesso | ✅ Implementada | — |
+| [005](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-005-ingestao-e-ciclo-de-vida.md) | Ingestão e ciclo de vida | ✅ Implementada | — |
+| [006](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-006-operacao-e-governanca.md) | Operação e governança | ✅ Implementada | — |
+| [007](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-007-endurecimento.md) | Endurecimento | ✅ Implementada | — |
+| [008](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-008-configuracao-do-llm.md) | Configuração do LLM | ⚪ Substituída pela 013 | — |
+| [009](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-009-robustez-llm-grupos-qdrant.md) | Robustez do LLM, grupos, Qdrant | ✅ Implementada | — |
+| [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | 🟡 Aprovada | Validação no Docker e E2E |
+| [011](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-011-tema-de-login-do-keycloak.md) | Tema de login do Keycloak | ✅ Implementada | — |
+| [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | D11 a D13 para continuação |
+| [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
+| [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
+| [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada | Execução do CT-122 (E2E) |
+| [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
+| [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada | CT-138 manual |
+| [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | 🟠 Implementada com ressalva | RNF-40 com a D44, avaliação de não regressão, CT-152 |
+
+Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
+
+## Qualidade medida (validação final `rc8`)
+
+| Indicador | Resultado |
+|---|---|
+| recall@5 | 0,984 |
+| Fidelidade das respostas | 0,983 |
+| Fallback correto fora do escopo | 0,90 |
+| Respostas geradas com citação | 1,0 |
+| Vazamentos entre grupos (varredura com todos os usuários do realm) | 0 |
+| RNF-01, tempo de resposta p95 (100 mil trechos) | 7,4 s |
+| RNF-16, busca híbrida com rerank p95 | 0,98 s |
+| Cobertura de testes do backend (RNF-30) | 95% |
+
+Na SPEC-018: listagem do resumidor em 0,19 s (RNF-37); resumo de documento longo em 357,6 s antes dos resumos em paralelo (meta 300 s, nova medição pendente).
+
+## Limitações aceitas
+
+- Tabelas em PDF saem como texto corrido (tabelas de DOCX são preservadas).
+- Limite de uso não atômico: duas perguntas simultâneas no limite podem passar.
+- `/metrics` na porta 8000, só em `127.0.0.1` no ambiente local.
+- Backup diário só no volume local (7 dias de retenção).
+- Sem tela de versões substituídas de documentos.
+- Indexação de documentos grandes em CPU: 10 MB (~300 páginas) em 92 a 126 s, contra meta de 60 s.
+- Nota mínima de relevância (0,10) calibrada com amostra pequena.
+
+Detalhes e justificativas: README, seção [Limitações conhecidas](https://github.com/cleitonsm/nexus/blob/main/README.md#limitações-conhecidas).
+
+## Riscos em acompanhamento
+
+| Risco | Situação |
+|---|---|
+| R12 Falha na aplicação das permissões | Tratado (0 vazamentos), mas permanente a cada mudança no filtro |
+| R15 Conteúdo sensível enviado ao LLM externo | Permanece; mitigado com projeto pago que não usa o conteúdo para treino |
+| R16 Injeção de prompt por documentos | Tratado no prompt; o Nexus DevOps também analisa alertas de suspeita |
+| R22 Fim de suporte do Angular | Novo; ciclo 2 |
+| R23 LangGraph na camada de aplicação | Novo; ciclo 2 |
+| R24 Vazão da ingestão em CPU (~33 trechos/s) | Novo; ciclo 2 |
+
+Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
+
+## Últimas entregas
+
+| Data | PR | Entrega |
+|---|---|---|
+| 2026-11-17 | #22 | Ajustes do Nexus DevOps após as primeiras execuções reais |
+| 2026-11-17 | #18 | Nexus DevOps: diagnóstico de falhas e análise de alertas com GenAI |
+| 2026-11-17 | #17 | SPEC-018: resumidor de documentos |
+| 2026-10-29 | #16 | SPEC-017: edição de nome, descrição e prompt |
+
+PRs #19 e #20 foram falhas controladas (caos) para exercitar o Nexus DevOps, fechadas sem merge.
