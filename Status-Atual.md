@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-11-17** · `main` em `25ce8b1` (merge do PR #22)
+**Atualizado em 2026-12-11** · `main` em `25ce8b1` (merge do PR #22)
 
 ## Resumo
 
@@ -8,7 +8,7 @@
 |---|---|
 | MVP | ✅ Concluído |
 | Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
-| Evolução do produto (SPEC-010 a 018) | 🟢 8 implementadas · 🟡 1 aprovada, validação pendente |
+| Evolução do produto (SPEC-010 a 018) | 🟢 9 implementadas (a 018 com ressalva) |
 | Nexus DevOps (ADR 0015) | 🟡 Em uso; ADR proposta, aguardando aprovação |
 | CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend |
 
@@ -25,7 +25,7 @@
 | [007](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-007-endurecimento.md) | Endurecimento | ✅ Implementada | — |
 | [008](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-008-configuracao-do-llm.md) | Configuração do LLM | ⚪ Substituída pela 013 | — |
 | [009](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-009-robustez-llm-grupos-qdrant.md) | Robustez do LLM, grupos, Qdrant | ✅ Implementada | — |
-| [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | 🟡 Aprovada | Validação no Docker e E2E |
+| [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | ✅ Implementada | Verificação visual do menu com a barra recolhida em telas baixas |
 | [011](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-011-tema-de-login-do-keycloak.md) | Tema de login do Keycloak | ✅ Implementada | — |
 | [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | D11 a D13 para continuação |
 | [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
@@ -85,5 +85,7 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 | 2026-11-17 | #18 | Nexus DevOps: diagnóstico de falhas e análise de alertas com GenAI |
 | 2026-11-17 | #17 | SPEC-018: resumidor de documentos |
 | 2026-10-29 | #16 | SPEC-017: edição de nome, descrição e prompt |
+
+Em 2026-12-11 a SPEC-010 foi registrada como Implementada: CT-78 a CT-80 no Vitest e CT-81 a CT-84 no Playwright, aprovados em 2026-10-28 na validação da SPEC-013 (E2E 17 de 17).
 
 PRs #19 e #20 foram falhas controladas (caos) para exercitar o Nexus DevOps, fechadas sem merge.
