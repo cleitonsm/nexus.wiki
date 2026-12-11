@@ -8,7 +8,7 @@
 |---|---|
 | MVP | ✅ Concluído |
 | Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
-| Evolução do produto (SPEC-010 a 018) | 🟢 9 implementadas (a 018 com ressalva) |
+| Evolução do produto (SPEC-010 a 019) | 🟢 10 implementadas (a 018 com ressalva) |
 | Nexus DevOps (ADR 0015) | 🟡 Em uso; ADR proposta, aguardando aprovação |
 | CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend |
 
@@ -27,13 +27,14 @@
 | [009](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-009-robustez-llm-grupos-qdrant.md) | Robustez do LLM, grupos, Qdrant | ✅ Implementada | — |
 | [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | ✅ Implementada | — |
 | [011](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-011-tema-de-login-do-keycloak.md) | Tema de login do Keycloak | ✅ Implementada | — |
-| [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | D11 a D13 para continuação |
+| [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — (D11 a D13 decididas na SPEC-019) |
 | [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
 | [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
 | [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada | Execução do CT-122 (E2E) |
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada | CT-138 manual |
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | 🟠 Implementada com ressalva | RNF-40 com a D44, avaliação de não regressão, CT-152 |
+| [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | Entrar na `main` (branch `feat/spec-019-continuacao-normativos`) |
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
 
@@ -87,5 +88,7 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 | 2026-10-29 | #16 | SPEC-017: edição de nome, descrição e prompt |
 
 Em 2026-12-11 a SPEC-010 foi registrada como Implementada: CT-78 a CT-80 no Vitest e CT-81 a CT-84 no Playwright, aprovados em 2026-10-28 na validação da SPEC-013 (E2E 17 de 17).
+
+Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: norma pedida fora da base não recebe o texto de outra norma, de um dispositivo repetido fica a redação em vigor, o ADCT tem numeração própria e dispositivos com sufixo ("§ 4º-A", "Art. 29-A") deixaram de se misturar. Validada no Docker (testes unitários no container, avaliação sem regressão de recuperação, Constituição real e um PDF fictício com ADCT e redação antiga); a branch ainda não entrou na `main`.
 
 PRs #19 e #20 foram falhas controladas (caos) para exercitar o Nexus DevOps, fechadas sem merge.
