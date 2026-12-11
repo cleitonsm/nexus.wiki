@@ -11,7 +11,7 @@ timeline
     title Nexus
     MVP : Fundação documental e ADRs : Docker Compose : Domínio e persistência : Ingestão e RAG : LangGraph : Angular + NgRx : E2E do MVP
     Evolução RAG Enterprise (out/2026) : SPEC-001 Avaliação e linha de base : SPEC-002 Recuperação semântica : SPEC-003 Híbrida, reranking e citações : SPEC-004 Keycloak e acesso por grupos : SPEC-005 Ingestão assíncrona e ciclo de vida : SPEC-006 Operação e governança : Validação final rc8/rc9
-    Evolução do produto (out-nov/2026) : SPEC-010 a 017 Navegação, tema, normativos, chaves de LLM, exclusão, barra lateral, acesso rápido, edição : SPEC-018 Resumidor de documentos
+    Evolução do produto (out-dez/2026) : SPEC-010 a 017 Navegação, tema, normativos, chaves de LLM, exclusão, barra lateral, acesso rápido, edição : SPEC-018 Resumidor de documentos : SPEC-019 Norma fora da base, redação antiga e ADCT
     DevOps com GenAI (nov/2026) : ADR 0015 Nexus DevOps (proposta)
     Ciclo 2 : Desempenho da indexação : Arquitetura e manutenção : Lacunas aceitas
 ```
@@ -40,6 +40,7 @@ Resultado: 86 requisitos verificados, 84 aprovados, RNF-02 como limitação acei
 | 016 | Acesso rápido a assistentes na tela inicial |
 | 017 | Edição de nome, descrição e prompt do assistente |
 | 018 | Resumidor de documentos (assistente de sistema e documento pessoal) |
+| 019 | Continuação dos normativos: norma fora da base, redação antiga e ADCT |
 
 ### Nexus DevOps (GenAI no CI/CD)
 Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes e analisa alertas de observabilidade. A IA **só comenta, nunca bloqueia**. Entregue nos PRs #18 e #22; a [ADR 0015](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0015-genai-no-pipeline-de-ci-cd.md) está **proposta**, aguardando aprovação.
@@ -49,7 +50,7 @@ Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes
 1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps.
 2. **Fechar as ressalvas da SPEC-018** quando houver crédito no provedor de LLM: nova medição do RNF-40 com resumos em paralelo (D44), avaliação de não regressão (`scripts/eval.ps1`) e o CT-152 manual.
 3. **Testes manuais e adiados**: CT-112 (OpenAI e Gemini reais, SPEC-013), CT-122 (E2E da barra lateral, SPEC-015), CT-138 (edição do assistente, SPEC-017).
-4. **Continuação da SPEC-012**: decisões D11 a D13.
+4. **Mesclar na `main`** a SPEC-019 (`feat/spec-019-continuacao-normativos`) e o registro da SPEC-010 (`docs/spec-010-implementada`).
 5. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
 
 ## Ciclo 2 (candidatos)
