@@ -27,7 +27,7 @@
 | [009](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-009-robustez-llm-grupos-qdrant.md) | Robustez do LLM, grupos, Qdrant | ✅ Implementada | — |
 | [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | ✅ Implementada | — |
 | [011](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-011-tema-de-login-do-keycloak.md) | Tema de login do Keycloak | ✅ Implementada | — |
-| [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — (D11 a D13 decididas na SPEC-019) |
+| [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — |
 | [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
 | [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
 | [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada | Execução do CT-122 (E2E) |
