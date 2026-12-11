@@ -30,7 +30,7 @@
 | [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — |
 | [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
 | [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
-| [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada | Execução do CT-122 (E2E) |
+| [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada | — |
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada | CT-138 manual |
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | 🟠 Implementada com ressalva | RNF-40 com a D44, avaliação de não regressão, CT-152 |
