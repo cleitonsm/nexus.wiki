@@ -36,5 +36,6 @@
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | RF-103 a 107 | [plano](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-plano-de-implementacao.md) |
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | RF-108 a 111 | [plano](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-plano-de-implementacao.md) |
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | RF-112 a 120 | [plano](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-plano-de-implementacao.md) |
+| [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT | RF-121 a 124 | — |
 
 Nova SPEC: siga o ciclo em [[Processo de Desenvolvimento]] e use o comando `/spec-to-code <SPEC>` do Claude Code para o fluxo completo.
