@@ -29,7 +29,7 @@ Esta wiki reúne num só lugar **para onde o projeto vai** (roteiro), **onde ele
 
 ## Situação em uma linha
 
-**MVP e Evolução RAG Enterprise concluídos** (validação final `rc8`/`rc9`, 2026-10-25). Desde então o produto evolui por SPECs curtas: 18 especificadas, 16 implementadas, 1 aprovada aguardando validação e 1 substituída. Detalhes em [[Status Atual]].
+**MVP e Evolução RAG Enterprise concluídos** (validação final `rc8`/`rc9`, 2026-10-25). Desde então o produto evolui por SPECs curtas: 18 especificadas, 17 implementadas e 1 substituída. Detalhes em [[Status Atual]].
 
 ## Stack
 
