@@ -48,10 +48,9 @@ Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes
 
 1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps.
 2. **Fechar as ressalvas da SPEC-018** quando houver crédito no provedor de LLM: nova medição do RNF-40 com resumos em paralelo (D44), avaliação de não regressão (`scripts/eval.ps1`) e o CT-152 manual.
-3. **Validar a SPEC-010** no Docker e no E2E para marcá-la como Implementada.
-4. **Testes manuais e adiados**: CT-112 (OpenAI e Gemini reais, SPEC-013), CT-122 (E2E da barra lateral, SPEC-015), CT-138 (edição do assistente, SPEC-017).
-5. **Continuação da SPEC-012**: decisões D11 a D13.
-6. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
+3. **Testes manuais e adiados**: CT-112 (OpenAI e Gemini reais, SPEC-013), CT-122 (E2E da barra lateral, SPEC-015), CT-138 (edição do assistente, SPEC-017).
+4. **Continuação da SPEC-012**: decisões D11 a D13.
+5. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
 
 ## Ciclo 2 (candidatos)
 
