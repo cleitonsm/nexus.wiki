@@ -49,9 +49,10 @@ Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes
 
 1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps.
 2. **Fechar as ressalvas da SPEC-018** quando houver crédito no provedor de LLM: nova medição do RNF-40 com resumos em paralelo (D44), avaliação de não regressão (`scripts/eval.ps1`) e o CT-152 manual.
-3. **Testes manuais e adiados**: CT-112 (OpenAI e Gemini reais, SPEC-013), CT-138 (edição do assistente, SPEC-017) e CT-88 (troca de idioma no login, SPEC-011: o realm em execução deixou de mostrar o seletor de idioma).
-4. **Aprovar e mesclar, nesta ordem,** os PRs [#23](https://github.com/cleitonsm/nexus/pull/23) (SPEC-010), [#24](https://github.com/cleitonsm/nexus/pull/24) (SPEC-015, CT-122) e [#25](https://github.com/cleitonsm/nexus/pull/25) (SPEC-019). Depois do #25: `docker compose up -d --build backend worker` e reindexar os assistentes com leis.
-5. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
+3. **Testes manuais e adiados**: CT-112 (OpenAI e Gemini reais, SPEC-013) e CT-88 (troca de idioma no login, SPEC-011: o realm em execução deixou de mostrar o seletor de idioma).
+4. **Reindexar os assistentes com leis no ambiente** (SPEC-019, `PIPELINE_VERSION` 5): `docker compose up -d --build backend worker` e reindexação pela tela de cada assistente.
+5. Avaliar o 403 ao abrir o Resumidor como curadora: a tela chama `GET /assistants/system-document-summarizer/llm`, negado e auditado (achado do CT-138, SPEC-018).
+6. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
 
 ## Ciclo 2 (candidatos)
 
