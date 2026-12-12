@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-11** · `main` em `25ce8b1` (merge do PR #22)
+**Atualizado em 2026-12-12** · `main` em `6959276` (merge do PR #27)
 
 ## Resumo
 
@@ -30,11 +30,11 @@
 | [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — |
 | [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
 | [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
-| [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada | — |
+| [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada e validada | — |
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
-| [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada | CT-138 manual |
-| [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | 🟠 Implementada com ressalva | RNF-40 com a D44, avaliação de não regressão, CT-152 |
-| [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | Aprovar o [PR #25](https://github.com/cleitonsm/nexus/pull/25) (depois do #23 e do #24) e reindexar as bases de leis |
+| [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada e validada | — |
+| [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | 🟠 Implementada com ressalva | RNF-40 com a D44, avaliação de não regressão, CT-152; 403 ao abrir o Resumidor como curadora (achado do CT-138) |
+| [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | Reindexar as bases de leis no ambiente (`PIPELINE_VERSION` 5) |
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
 
@@ -78,29 +78,24 @@ Detalhes e justificativas: README, seção [Limitações conhecidas](https://git
 
 Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
 
-## Em revisão
-
-Três PRs abertos em 2026-12-11, empilhados: aprovar e mesclar **nesta ordem**. Ao mesclar cada um, apague a branch dele para o próximo passar a apontar para a `main`.
-
-| Ordem | PR | Entrega | Base |
-|---|---|---|---|
-| 1 | [#23](https://github.com/cleitonsm/nexus/pull/23) | SPEC-010: registro como implementada e verificação visual do menu | `main` |
-| 2 | [#24](https://github.com/cleitonsm/nexus/pull/24) | SPEC-015: CT-122 aprovado no Playwright | #23 |
-| 3 | [#25](https://github.com/cleitonsm/nexus/pull/25) | SPEC-019: norma fora da base, redação antiga e ADCT (exige reindexar) | #24 |
-
-CI verde nos três (backend, frontend, infraestrutura e scripts de backup).
-
 ## Últimas entregas
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-12 | [#27](https://github.com/cleitonsm/nexus/pull/27) | Leva para a `main` a SPEC-015 (CT-122) e a SPEC-019, aprovadas nos PRs #24 e #25 |
+| 2026-12-12 | [#26](https://github.com/cleitonsm/nexus/pull/26) | SPEC-017: CT-138 aprovado e resumo do evento "Assistente alterado" na auditoria |
+| 2026-12-12 | [#25](https://github.com/cleitonsm/nexus/pull/25) | SPEC-019: norma fora da base, redação antiga e ADCT (chegou à `main` pelo #27) |
+| 2026-12-12 | [#24](https://github.com/cleitonsm/nexus/pull/24) | SPEC-015: CT-122 aprovado no Playwright (chegou à `main` pelo #27) |
+| 2026-12-12 | [#23](https://github.com/cleitonsm/nexus/pull/23) | SPEC-010: registro como implementada e verificação visual do menu |
 | 2026-11-17 | #22 | Ajustes do Nexus DevOps após as primeiras execuções reais |
 | 2026-11-17 | #18 | Nexus DevOps: diagnóstico de falhas e análise de alertas com GenAI |
 | 2026-11-17 | #17 | SPEC-018: resumidor de documentos |
 | 2026-10-29 | #16 | SPEC-017: edição de nome, descrição e prompt |
 
-Em 2026-12-11 a SPEC-010 foi registrada como Implementada: CT-78 a CT-80 no Vitest e CT-81 a CT-84 no Playwright, aprovados em 2026-10-28 na validação da SPEC-013 (E2E 17 de 17). Registro no PR #23.
+Em 2026-12-11 a SPEC-010 foi registrada como Implementada: CT-78 a CT-80 no Vitest e CT-81 a CT-84 no Playwright, aprovados em 2026-10-28 na validação da SPEC-013 (E2E 17 de 17). Registro no PR #23, mesclado em 2026-12-12.
 
-Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: norma pedida fora da base não recebe o texto de outra norma, de um dispositivo repetido fica a redação em vigor, o ADCT tem numeração própria e dispositivos com sufixo ("§ 4º-A", "Art. 29-A") deixaram de se misturar. Validada no Docker (testes unitários no container, avaliação sem regressão de recuperação, Constituição real e um PDF fictício com ADCT e redação antiga); em revisão no PR #25.
+Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: norma pedida fora da base não recebe o texto de outra norma, de um dispositivo repetido fica a redação em vigor, o ADCT tem numeração própria e dispositivos com sufixo ("§ 4º-A", "Art. 29-A") deixaram de se misturar. Validada no Docker (testes unitários no container, avaliação sem regressão de recuperação, Constituição real e um PDF fictício com ADCT e redação antiga). Na `main` desde 2026-12-12 (PR #27); falta reindexar as bases de leis no ambiente.
+
+Ainda em 2026-12-11 a SPEC-017 passou no CT-138 (roteiro manual, passos 46 a 55). O passo 52 achou vazia, em `/admin/audit`, a coluna de detalhes do evento "Assistente alterado"; a tela passou a mostrar os campos alterados, o nome antes e depois e o tamanho e o início do SHA-256 da descrição e do prompt, sem o texto (PR #26). Relatório: [`docs/qa/relatorios/2026-12-11-spec-017/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-11-spec-017/LEIAME.md).
 
 PRs #19 e #20 foram falhas controladas (caos) para exercitar o Nexus DevOps, fechadas sem merge.
