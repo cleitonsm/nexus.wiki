@@ -3,6 +3,7 @@
 **Projeto**
 - [[Roteiro]]
 - [[Status Atual]]
+- [[Esforço e Planejamento|Esforco-e-Planejamento]]
 
 **Documentação**
 - [[Guia de Início Rápido]]
