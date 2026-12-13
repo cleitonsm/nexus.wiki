@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-13** · `main` em `6959276` (merge do PR #27)
+**Atualizado em 2026-12-13** · `main` em `cb8d9b2` (merge do PR #28)
 
 ## Resumo
 
@@ -28,7 +28,7 @@
 | [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | ✅ Implementada | — |
 | [011](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-011-tema-de-login-do-keycloak.md) | Tema de login do Keycloak | ✅ Implementada | — |
 | [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — |
-| [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 aprovado em 2026-12-13; registro no [PR #28](https://github.com/cleitonsm/nexus/pull/28), em revisão |
+| [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | — |
 | [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
 | [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada e validada | — |
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
@@ -78,18 +78,11 @@ Detalhes e justificativas: README, seção [Limitações conhecidas](https://git
 
 Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
 
-## Em revisão
-
-| PR | Entrega |
-|---|---|
-| [#28](https://github.com/cleitonsm/nexus/pull/28) | SPEC-013: CT-112 aprovado com duas credenciais Gemini reais (sem chave da OpenAI, por decisão do autor). Só documentação |
-
-Em 2026-12-13 o CT-112 rodou pela tela: teste das duas credenciais, um assistente com credencial própria e outro seguindo a padrão, troca da padrão com a lista de quem recua (D11) e o recuo na pergunta seguinte, conferidos pelo log do backend, sem chave no log. Relatório: `docs/qa/relatorios/2026-12-13-spec-013/` (no PR #28).
-
 ## Últimas entregas
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-13 | [#28](https://github.com/cleitonsm/nexus/pull/28) | SPEC-013: CT-112 aprovado com duas credenciais Gemini reais |
 | 2026-12-12 | [#27](https://github.com/cleitonsm/nexus/pull/27) | Leva para a `main` a SPEC-015 (CT-122) e a SPEC-019, aprovadas nos PRs #24 e #25 |
 | 2026-12-12 | [#26](https://github.com/cleitonsm/nexus/pull/26) | SPEC-017: CT-138 aprovado e resumo do evento "Assistente alterado" na auditoria |
 | 2026-12-12 | [#25](https://github.com/cleitonsm/nexus/pull/25) | SPEC-019: norma fora da base, redação antiga e ADCT (chegou à `main` pelo #27) |
@@ -105,5 +98,7 @@ Em 2026-12-11 a SPEC-010 foi registrada como Implementada: CT-78 a CT-80 no Vite
 Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: norma pedida fora da base não recebe o texto de outra norma, de um dispositivo repetido fica a redação em vigor, o ADCT tem numeração própria e dispositivos com sufixo ("§ 4º-A", "Art. 29-A") deixaram de se misturar. Validada no Docker (testes unitários no container, avaliação sem regressão de recuperação, Constituição real e um PDF fictício com ADCT e redação antiga). Na `main` desde 2026-12-12 (PR #27); falta reindexar as bases de leis no ambiente.
 
 Ainda em 2026-12-11 a SPEC-017 passou no CT-138 (roteiro manual, passos 46 a 55). O passo 52 achou vazia, em `/admin/audit`, a coluna de detalhes do evento "Assistente alterado"; a tela passou a mostrar os campos alterados, o nome antes e depois e o tamanho e o início do SHA-256 da descrição e do prompt, sem o texto (PR #26). Relatório: [`docs/qa/relatorios/2026-12-11-spec-017/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-11-spec-017/LEIAME.md).
+
+Em 2026-12-13 o CT-112 da SPEC-013 rodou pela tela com duas credenciais Gemini reais (sem chave da OpenAI, por decisão do autor): teste das duas credenciais, um assistente com credencial própria e outro seguindo a padrão, troca da padrão com a lista de quem recua (D11) e o recuo na pergunta seguinte, conferidos pelo log do backend, sem chave no log. Relatório: [`docs/qa/relatorios/2026-12-13-spec-013/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-13-spec-013/LEIAME.md).
 
 PRs #19 e #20 foram falhas controladas (caos) para exercitar o Nexus DevOps, fechadas sem merge.
