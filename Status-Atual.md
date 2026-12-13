@@ -40,7 +40,7 @@ Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus
 
 ## Qualidade medida (campanha final; última RC: `rc9`)
 
-A campanha final rodou sobre commits congelados e marcados com tags (RC = *release candidate*). A `rc1` a `rc7` pararam por defeitos do roteiro e das ferramentas; a **`rc8`** (`1bfc1fe`, 24/10/2026) passou pelas etapas V0 a V8, e a **`rc9`** (`400ae33`, 25/10/2026), a última RC, mediu a cobertura e validou o frontend no Angular 20 e o ponta a ponta. O backend não mudou entre as duas. Cada linha indica em que RC o número foi medido.
+A campanha final rodou sobre commits congelados e marcados com tags (RC = *release candidate*). A `rc1` a `rc7` pararam por defeitos do roteiro e das ferramentas; a **`rc8`** (`1bfc1fe`, 24/10/2026) passou pelas etapas V0 a V8, e a **`rc9`** (`400ae33`, 25/10/2026), a última RC, mediu a cobertura e validou o frontend no Angular 20 e o ponta a ponta. O backend não mudou entre as duas. Cada linha indica em que RC o número foi medido. Como cada métrica é calculada e onde é validada: [[Validações|Validacoes]].
 
 | Indicador | Meta | Resultado | Medido em |
 |---|---|---|---|
