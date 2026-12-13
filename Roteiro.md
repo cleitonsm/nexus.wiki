@@ -49,9 +49,8 @@ Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes
 
 1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps.
 2. **Teste pendente**: CT-88 (troca de idioma no login, SPEC-011: o realm em execução deixou de mostrar o seletor de idioma). O CT-112 (SPEC-013) foi aprovado em 2026-12-13 com duas credenciais Gemini (PR #28).
-3. **Reindexar os assistentes com leis no ambiente** (SPEC-019, `PIPELINE_VERSION` 5): `docker compose up -d --build backend worker` e reindexação pela tela de cada assistente.
-4. **Decidir sobre as citações do resumidor em documento pequeno** (SPEC-018): o resumo cita o lote de 4 a 8 mil tokens (RN-62 e RN-63), então um documento que cabe num lote só sai com uma citação única, mesmo para conteúdo de outras páginas.
-5. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
+3. **Decidir sobre as citações do resumidor em documento pequeno** (SPEC-018): o resumo cita o lote de 4 a 8 mil tokens (RN-62 e RN-63), então um documento que cabe num lote só sai com uma citação única, mesmo para conteúdo de outras páginas.
+4. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
 
 ## Ciclo 2 (candidatos)
 
