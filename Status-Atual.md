@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-13** · `main` em `ede6841` (merge do PR #29)
+**Atualizado em 2026-12-13** · `main` em `7af9e11` (merge do PR #30)
 
 ## Resumo
 
@@ -82,18 +82,11 @@ Detalhes e justificativas: README, seção [Limitações conhecidas](https://git
 
 Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
 
-## Em revisão
-
-| PR | Entrega |
-|---|---|
-| [#30](https://github.com/cleitonsm/nexus/pull/30) | SPEC-019: registro da reindexação das bases de leis no ambiente. Só documentação |
-
-Em 2026-12-13 o backend e o worker foram reconstruídos sobre a `main` e as bases de leis que ainda estavam na versão antiga (Departamento Financeiro/Contábil e Recursos Humanos) foram reindexadas pela tela, com 100% dos documentos na base nova. As demais bases de leis já estavam na versão 5. Nenhuma base de leis mostra o aviso de outra versão.
-
 ## Últimas entregas
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-13 | [#30](https://github.com/cleitonsm/nexus/pull/30) | SPEC-019: registro da reindexação das bases de leis no ambiente (Departamento Financeiro/Contábil e Recursos Humanos). Só documentação |
 | 2026-12-13 | [#29](https://github.com/cleitonsm/nexus/pull/29) | SPEC-018: ressalva fechada (RNF-40 com a D44, avaliação sem regressão, CT-152) e correções da auditoria e do card de LLM do resumidor |
 | 2026-12-13 | [#28](https://github.com/cleitonsm/nexus/pull/28) | SPEC-013: CT-112 aprovado com duas credenciais Gemini reais |
 | 2026-12-12 | [#27](https://github.com/cleitonsm/nexus/pull/27) | Leva para a `main` a SPEC-015 (CT-122) e a SPEC-019, aprovadas nos PRs #24 e #25 |
