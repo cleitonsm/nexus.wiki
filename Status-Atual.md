@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-13** · `main` em `cb8d9b2` (merge do PR #28)
+**Atualizado em 2026-12-13** · `main` em `ede6841` (merge do PR #29)
 
 ## Resumo
 
@@ -8,7 +8,7 @@
 |---|---|
 | MVP | ✅ Concluído |
 | Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
-| Evolução do produto (SPEC-010 a 019) | 🟢 10 implementadas (a 018 com ressalva) |
+| Evolução do produto (SPEC-010 a 019) | 🟢 10 implementadas e validadas |
 | Nexus DevOps (ADR 0015) | 🟡 Em uso; ADR proposta, aguardando aprovação |
 | CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend |
 
@@ -33,7 +33,7 @@
 | [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada e validada | — |
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada e validada | — |
-| [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | 🟠 Implementada com ressalva | RNF-40 com a D44, avaliação de não regressão, CT-152; 403 ao abrir o Resumidor como curadora (achado do CT-138) |
+| [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | ✅ Implementada e validada | — |
 | [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | Reindexar as bases de leis no ambiente (`PIPELINE_VERSION` 5) |
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
@@ -51,7 +51,7 @@ Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus
 | RNF-16, busca híbrida com rerank p95 | 0,98 s |
 | Cobertura de testes do backend (RNF-30) | 95% |
 
-Na SPEC-018: listagem do resumidor em 0,19 s (RNF-37); resumo de documento longo em 357,6 s antes dos resumos em paralelo (meta 300 s, nova medição pendente).
+Na SPEC-018: resumo gravado devolvido em menos de 1 s (RNF-37); documento de cerca de 40 mil tokens resumido em 134,9 s com os resumos em paralelo (D44), 2,7 min do envio ao "Resumir" (RNF-40, meta de 300 s; antes da D44, 357,6 s).
 
 ## Limitações aceitas
 
@@ -82,6 +82,7 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-13 | [#29](https://github.com/cleitonsm/nexus/pull/29) | SPEC-018: ressalva fechada (RNF-40 com a D44, avaliação sem regressão, CT-152) e correções da auditoria e do card de LLM do resumidor |
 | 2026-12-13 | [#28](https://github.com/cleitonsm/nexus/pull/28) | SPEC-013: CT-112 aprovado com duas credenciais Gemini reais |
 | 2026-12-12 | [#27](https://github.com/cleitonsm/nexus/pull/27) | Leva para a `main` a SPEC-015 (CT-122) e a SPEC-019, aprovadas nos PRs #24 e #25 |
 | 2026-12-12 | [#26](https://github.com/cleitonsm/nexus/pull/26) | SPEC-017: CT-138 aprovado e resumo do evento "Assistente alterado" na auditoria |
@@ -100,5 +101,7 @@ Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: no
 Ainda em 2026-12-11 a SPEC-017 passou no CT-138 (roteiro manual, passos 46 a 55). O passo 52 achou vazia, em `/admin/audit`, a coluna de detalhes do evento "Assistente alterado"; a tela passou a mostrar os campos alterados, o nome antes e depois e o tamanho e o início do SHA-256 da descrição e do prompt, sem o texto (PR #26). Relatório: [`docs/qa/relatorios/2026-12-11-spec-017/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-11-spec-017/LEIAME.md).
 
 Em 2026-12-13 o CT-112 da SPEC-013 rodou pela tela com duas credenciais Gemini reais (sem chave da OpenAI, por decisão do autor): teste das duas credenciais, um assistente com credencial própria e outro seguindo a padrão, troca da padrão com a lista de quem recua (D11) e o recuo na pergunta seguinte, conferidos pelo log do backend, sem chave no log. Relatório: [`docs/qa/relatorios/2026-12-13-spec-013/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-13-spec-013/LEIAME.md).
+
+Também em 2026-12-13 a SPEC-018 fechou a ressalva de 2026-11-04: o resumo do PDF fictício de cerca de 40 mil tokens caiu de 335 s para 134,9 s com os resumos em paralelo, a avaliação do assistente piloto não regrediu e o CT-152 passou com contrato, relatório com OCR e ata fictícios. A validação corrigiu a auditoria do resumidor (rótulos e motivo da exclusão) e o 403 que a curadora recebia na página do resumidor. Relatório: [`docs/qa/relatorios/2026-12-13-spec-018/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-13-spec-018/LEIAME.md).
 
 PRs #19 e #20 foram falhas controladas (caos) para exercitar o Nexus DevOps, fechadas sem merge.
