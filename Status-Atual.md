@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-12** · `main` em `6959276` (merge do PR #27)
+**Atualizado em 2026-12-13** · `main` em `6959276` (merge do PR #27)
 
 ## Resumo
 
@@ -28,7 +28,7 @@
 | [010](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-010-navegacao-e-menu-de-administracao.md) | Navegação e menu de Administração | ✅ Implementada | — |
 | [011](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-011-tema-de-login-do-keycloak.md) | Tema de login do Keycloak | ✅ Implementada | — |
 | [012](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-012-dispositivos-normativos-e-formato-de-resposta.md) | Dispositivos normativos | ✅ Implementada | — |
-| [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 adiado |
+| [013](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-013-chaves-de-llm-e-parametros-por-assistente.md) | Chaves de LLM e parâmetros por assistente | ✅ Implementada e validada | CT-112 aprovado em 2026-12-13; registro no [PR #28](https://github.com/cleitonsm/nexus/pull/28), em revisão |
 | [014](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-014-exclusao-de-assistente-e-modal-de-confirmacao.md) | Exclusão de assistente | ✅ Implementada | — |
 | [015](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-015-barra-lateral-no-padrao-gemini.md) | Barra lateral compacta | ✅ Implementada e validada | — |
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
@@ -77,6 +77,14 @@ Detalhes e justificativas: README, seção [Limitações conhecidas](https://git
 | R24 Vazão da ingestão em CPU (~33 trechos/s) | Novo; ciclo 2 |
 
 Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
+
+## Em revisão
+
+| PR | Entrega |
+|---|---|
+| [#28](https://github.com/cleitonsm/nexus/pull/28) | SPEC-013: CT-112 aprovado com duas credenciais Gemini reais (sem chave da OpenAI, por decisão do autor). Só documentação |
+
+Em 2026-12-13 o CT-112 rodou pela tela: teste das duas credenciais, um assistente com credencial própria e outro seguindo a padrão, troca da padrão com a lista de quem recua (D11) e o recuo na pergunta seguinte, conferidos pelo log do backend, sem chave no log. Relatório: `docs/qa/relatorios/2026-12-13-spec-013/` (no PR #28).
 
 ## Últimas entregas
 
