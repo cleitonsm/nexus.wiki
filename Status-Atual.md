@@ -34,7 +34,7 @@
 | [016](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-016-acesso-rapido-a-assistentes-na-tela-inicial.md) | Acesso rápido na tela inicial | ✅ Implementada e validada | — |
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada e validada | — |
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | ✅ Implementada e validada | — |
-| [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | Reindexar as bases de leis no ambiente (`PIPELINE_VERSION` 5) |
+| [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | — |
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
 
@@ -78,6 +78,14 @@ Detalhes e justificativas: README, seção [Limitações conhecidas](https://git
 
 Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
 
+## Em revisão
+
+| PR | Entrega |
+|---|---|
+| [#30](https://github.com/cleitonsm/nexus/pull/30) | SPEC-019: registro da reindexação das bases de leis no ambiente. Só documentação |
+
+Em 2026-12-13 o backend e o worker foram reconstruídos sobre a `main` e as bases de leis que ainda estavam na versão antiga (Departamento Financeiro/Contábil e Recursos Humanos) foram reindexadas pela tela, com 100% dos documentos na base nova. As demais bases de leis já estavam na versão 5. Nenhuma base de leis mostra o aviso de outra versão.
+
 ## Últimas entregas
 
 | Data | PR | Entrega |
@@ -96,7 +104,7 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 
 Em 2026-12-11 a SPEC-010 foi registrada como Implementada: CT-78 a CT-80 no Vitest e CT-81 a CT-84 no Playwright, aprovados em 2026-10-28 na validação da SPEC-013 (E2E 17 de 17). Registro no PR #23, mesclado em 2026-12-12.
 
-Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: norma pedida fora da base não recebe o texto de outra norma, de um dispositivo repetido fica a redação em vigor, o ADCT tem numeração própria e dispositivos com sufixo ("§ 4º-A", "Art. 29-A") deixaram de se misturar. Validada no Docker (testes unitários no container, avaliação sem regressão de recuperação, Constituição real e um PDF fictício com ADCT e redação antiga). Na `main` desde 2026-12-12 (PR #27); falta reindexar as bases de leis no ambiente.
+Também em 2026-12-11 a SPEC-019 fechou as pendências D11 a D13 da SPEC-012: norma pedida fora da base não recebe o texto de outra norma, de um dispositivo repetido fica a redação em vigor, o ADCT tem numeração própria e dispositivos com sufixo ("§ 4º-A", "Art. 29-A") deixaram de se misturar. Validada no Docker (testes unitários no container, avaliação sem regressão de recuperação, Constituição real e um PDF fictício com ADCT e redação antiga). Na `main` desde 2026-12-12 (PR #27); as bases de leis do ambiente foram reindexadas em 2026-12-13 (registro no PR #30).
 
 Ainda em 2026-12-11 a SPEC-017 passou no CT-138 (roteiro manual, passos 46 a 55). O passo 52 achou vazia, em `/admin/audit`, a coluna de detalhes do evento "Assistente alterado"; a tela passou a mostrar os campos alterados, o nome antes e depois e o tamanho e o início do SHA-256 da descrição e do prompt, sem o texto (PR #26). Relatório: [`docs/qa/relatorios/2026-12-11-spec-017/`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-11-spec-017/LEIAME.md).
 
