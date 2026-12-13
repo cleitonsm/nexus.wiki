@@ -38,18 +38,22 @@
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
 
-## Qualidade medida (validação final `rc8`)
+## Qualidade medida (campanha final; última RC: `rc9`)
 
-| Indicador | Resultado |
-|---|---|
-| recall@5 | 0,984 |
-| Fidelidade das respostas | 0,983 |
-| Fallback correto fora do escopo | 0,90 |
-| Respostas geradas com citação | 1,0 |
-| Vazamentos entre grupos (varredura com todos os usuários do realm) | 0 |
-| RNF-01, tempo de resposta p95 (100 mil trechos) | 7,4 s |
-| RNF-16, busca híbrida com rerank p95 | 0,98 s |
-| Cobertura de testes do backend (RNF-30) | 95% |
+A campanha final rodou sobre commits congelados e marcados com tags (RC = *release candidate*). A `rc1` a `rc7` pararam por defeitos do roteiro e das ferramentas; a **`rc8`** (`1bfc1fe`, 24/10/2026) passou pelas etapas V0 a V8, e a **`rc9`** (`400ae33`, 25/10/2026), a última RC, mediu a cobertura e validou o frontend no Angular 20 e o ponta a ponta. O backend não mudou entre as duas. Cada linha indica em que RC o número foi medido.
+
+| Indicador | Meta | Resultado | Medido em |
+|---|---|---|---|
+| recall@5 | ≥ 0,80 | 0,984 nas 3 execuções | `rc8`, V6 |
+| Fidelidade das respostas | média ≥ 0,90, nenhuma < 0,88 | média 0,994 (mínimo 0,983) | `rc8`, V6 |
+| Fallback correto fora do escopo | ≥ 0,90 | 0,90 | `rc8`, V6 |
+| Respostas geradas com citação | 1,0 | 1,0 | `rc8`, V6 |
+| Vazamentos entre grupos (todos os usuários do realm) | 0 | 0 | `rc8`, V3 (CT-56) |
+| RNF-01, tempo até o primeiro texto, p95 (100 mil trechos) | ≤ 30 s | 7,4 s | `rc8`, V7 |
+| RNF-16, busca híbrida com rerank, p95 | ≤ 3 s | 0,98 s | `rc8`, V7 |
+| Cobertura de testes do backend (RNF-30) | ≥ 80% | 95% | `rc9`, V2 |
+
+**Medição mais recente** (13/12/2026, `main` `cb8d9b2`, conjunto piloto `nexus-docs`): recall@5 1,0, fidelidade 1,0, fallback 1,0, sem regressão contra a linha de base.
 
 Na SPEC-018: resumo gravado devolvido em menos de 1 s (RNF-37); documento de cerca de 40 mil tokens resumido em 134,9 s com os resumos em paralelo (D44), 2,7 min do envio ao "Resumir" (RNF-40, meta de 300 s; antes da D44, 357,6 s).
 
