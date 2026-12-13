@@ -8,6 +8,7 @@
 - [[Guia de Início Rápido]]
 - [[Arquitetura]]
 - [[RAG e Isolamento de Conhecimento]]
+- [[Validações|Validacoes]]
 - [[Decisões de Arquitetura]]
 - [[Especificações]]
 
