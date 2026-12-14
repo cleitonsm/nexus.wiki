@@ -4,6 +4,7 @@
 - [[Roteiro]]
 - [[Status Atual]]
 - [[Esforço e Planejamento]]
+- [[Métricas de Fluxo]]
 - [[Releases]]
 - [Quadro do projeto](https://github.com/users/cleitonsm/projects/5)
 
