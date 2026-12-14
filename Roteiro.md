@@ -2,6 +2,8 @@
 
 O Nexus avança em **ciclos**. Cada ciclo é planejado em documentos versionados e cada entrega passa por uma SPEC aprovada antes do código (ver [[Processo de Desenvolvimento]]). Esta página mostra o caminho percorrido e o que está à frente.
 
+**Acompanhamento**: o planejamento e o histórico ficam no quadro [Nexus — Roadmap](https://github.com/users/cleitonsm/projects/5) (milestones por release, issues por SPEC e backlog). As versões publicadas e as notas estão em [[Releases]].
+
 > Os itens de "Próximos passos" e "Ciclo 2" são **candidatos** levantados nas validações e na gestão de riscos. Não têm data comprometida: cada um vira SPEC quando o autor decidir priorizá-lo.
 
 ## Linha do tempo
@@ -47,12 +49,17 @@ Workflow `nexus-devops` que diagnostica falhas de lint/testes, resume PRs verdes
 
 ## Próximos passos (fechar o que está aberto)
 
-1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps.
-2. **Teste pendente**: CT-88 (troca de idioma no login, SPEC-011: o realm em execução deixou de mostrar o seletor de idioma). O CT-112 (SPEC-013) foi aprovado em 2026-12-13 com duas credenciais Gemini (PR #28).
-3. **Decidir sobre as citações do resumidor em documento pequeno** (SPEC-018): o resumo cita o lote de 4 a 8 mil tokens (RN-62 e RN-63), então um documento que cabe num lote só sai com uma citação única, mesmo para conteúdo de outras páginas.
-4. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas.
+1. **Aprovar ou ajustar a ADR 0015** depois das primeiras execuções reais do Nexus DevOps ([#54](https://github.com/cleitonsm/nexus/issues/54)).
+2. **Teste pendente**: CT-88 (troca de idioma no login, SPEC-011: o realm em execução deixou de mostrar o seletor de idioma) ([#53](https://github.com/cleitonsm/nexus/issues/53)). O CT-112 (SPEC-013) foi aprovado em 2026-12-13 com duas credenciais Gemini (PR #28).
+3. **Decidir sobre as citações do resumidor em documento pequeno** (SPEC-018): o resumo cita o lote de 4 a 8 mil tokens (RN-62 e RN-63), então um documento que cabe num lote só sai com uma citação única, mesmo para conteúdo de outras páginas ([#55](https://github.com/cleitonsm/nexus/issues/55)).
+4. Tratar respostas 401/402 do provedor de LLM como falha definitiva, sem as três tentativas ([#56](https://github.com/cleitonsm/nexus/issues/56)).
+5. Observações da validação da SPEC-018: título das conversas do resumidor nos Recentes ([#57](https://github.com/cleitonsm/nexus/issues/57)) e pré-condição do roteiro de boas-vindas ([#58](https://github.com/cleitonsm/nexus/issues/58)).
+
+Esses itens formam o milestone [v2.4.0](https://github.com/cleitonsm/nexus/milestone/6).
 
 ## Ciclo 2 (candidatos)
+
+Cada candidato tem uma issue de backlog sem milestone ([#59 a #67](https://github.com/cleitonsm/nexus/issues?q=is%3Aissue+label%3Abacklog+no%3Amilestone)), na coluna "Ideias (Ciclo 2)" do quadro.
 
 | Tema | Candidato | Origem |
 |---|---|---|
