@@ -116,7 +116,7 @@ pie showData
 
 **Para medir melhor daqui em diante**
 
-- Registrar horas estimadas e realizadas em cada issue do [quadro do projeto](https://github.com/cleitonsm/nexus/issues).
+- Registrar horas estimadas e realizadas em cada issue do [quadro do projeto](https://github.com/users/cleitonsm/projects/5).
 - Commits menores e frequentes, com a SPEC no início da mensagem (`feat(spec-020): …`).
 - Uma branch por SPEC, mesmo com PRs empilhados.
 
