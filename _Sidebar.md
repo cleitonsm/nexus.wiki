@@ -4,6 +4,8 @@
 - [[Roteiro]]
 - [[Status Atual]]
 - [[Esforço e Planejamento]]
+- [[Releases]]
+- [Quadro do projeto](https://github.com/users/cleitonsm/projects/5)
 
 **Documentação**
 - [[Guia de Início Rápido]]
