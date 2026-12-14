@@ -36,4 +36,4 @@ Esta wiki reúne num só lugar **para onde o projeto vai** (roteiro), **onde ele
 FastAPI · SQLAlchemy 2 · PostgreSQL 16 · Qdrant · sentence-transformers · LangGraph · Keycloak 26 · Angular 20 + NgRx 20 · Tailwind CSS · Docker Compose · Jaeger / Prometheus / Grafana (perfil opcional).
 
 ---
-Projeto de pós-graduação de Cleiton Medeiros. Construído em ciclos incrementais, com documentação antes do código e cada decisão registrada como ADR.
+Construído em ciclos incrementais, com documentação antes do código e cada decisão registrada como ADR.
