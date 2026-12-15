@@ -18,7 +18,8 @@ Cada decisão técnica relevante é registrada como ADR em [`docs/arquitetura/ad
 | [0012](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0012-tema-de-login-do-keycloak.md) | Tema de login próprio e imagem derivada do Keycloak | Aceita (SPEC-011) |
 | [0013](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0013-credenciais-de-llm-e-configuracao-por-assistente.md) | Várias credenciais de LLM e configuração por assistente | Aceita (SPEC-013) |
 | [0014](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0014-documento-pessoal-e-assistente-de-sistema.md) | Documento pessoal e assistente de sistema | Aceita (SPEC-018) |
-| [0015](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0015-genai-no-pipeline-de-ci-cd.md) | GenAI no pipeline de CI/CD (Nexus DevOps) | **Proposta**, aguardando aprovação |
+| [0015](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0015-genai-no-pipeline-de-ci-cd.md) | GenAI no pipeline de CI/CD (Nexus DevOps) | Aceita em 2026-12-15 (#54) |
+| [0016](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0016-sonarqube-como-perfil-opcional-de-qualidade.md) | SonarQube como perfil opcional e local de qualidade | Aceita (SPEC-020) |
 
 ## Como propor uma ADR
 

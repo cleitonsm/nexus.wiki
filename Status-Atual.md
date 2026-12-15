@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-13** · `main` em `7af9e11` (merge do PR #30)
+**Atualizado em 2026-12-15** · `main` em `59e39fd` (merge do PR #74)
 
 ## Resumo
 
@@ -9,8 +9,9 @@
 | MVP | ✅ Concluído |
 | Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
 | Evolução do produto (SPEC-010 a 019) | 🟢 10 implementadas e validadas |
-| Nexus DevOps (ADR 0015) | 🟡 Em uso; ADR proposta, aguardando aprovação |
-| CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend |
+| Manutenibilidade (SPEC-020 a 024, [#69](https://github.com/cleitonsm/nexus/issues/69)) | 🟢 SPEC-020 implementada e validada; 021 a 024 em rascunho ([[Manutenibilidade]]) |
+| Nexus DevOps (ADR 0015) | ✅ Em uso; ADR aceita em 2026-12-15 |
+| CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend, validação das skills e job `maintainability` (bloqueia só regressão objetiva) |
 
 ## Especificações
 
@@ -35,6 +36,11 @@
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | ✅ Implementada e validada | — |
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | ✅ Implementada e validada | — |
 | [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | — |
+| [020](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-020-medicao-continua-de-manutenibilidade.md) | Medição contínua de manutenibilidade e portão de qualidade | ✅ Implementada e validada | — |
+| [021](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | LangGraph atrás de uma porta e decomposição do chat | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
+| [022](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | Store NgRx por fatia e fronteiras do frontend | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
+| [023](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-023-hotspots-do-backend.md) | Hotspots do backend: repositórios, portas e funções complexas | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
+| [024](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Testes de fronteira e reforço da mutação | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
 
@@ -86,6 +92,10 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-15 | [#74](https://github.com/cleitonsm/nexus/pull/74) | SPEC-020: job `maintainability` no CI (mede cada PR, comenta a variação e bloqueia só regressão objetiva), perfil `qualidade` com SonarQube local (ADR 0016) e relatório de manutenibilidade a cada release. 8 de 8 CTs, 6 achados corrigidos antes do merge |
+| 2026-12-15 | [#73](https://github.com/cleitonsm/nexus/pull/73) | ADR 0015 (Nexus DevOps) aceita (#54) |
+| 2026-12-15 | [#71](https://github.com/cleitonsm/nexus/pull/71) | Skills do Claude Code reorganizadas pelo guia de boas práticas: processo SDD de ponta a ponta (`conducting-nexus-specs`), nomes no padrão, SWEBOK 4.0 mapeado |
+| 2026-12-15 | [#70](https://github.com/cleitonsm/nexus/pull/70) | Primeira medição de manutenibilidade (ISO/IEC 25010), plano de melhoria e SPECs 020 a 024 em rascunho |
 | 2026-12-13 | [#30](https://github.com/cleitonsm/nexus/pull/30) | SPEC-019: registro da reindexação das bases de leis no ambiente (Departamento Financeiro/Contábil e Recursos Humanos). Só documentação |
 | 2026-12-13 | [#29](https://github.com/cleitonsm/nexus/pull/29) | SPEC-018: ressalva fechada (RNF-40 com a D44, avaliação sem regressão, CT-152) e correções da auditoria e do card de LLM do resumidor |
 | 2026-12-13 | [#28](https://github.com/cleitonsm/nexus/pull/28) | SPEC-013: CT-112 aprovado com duas credenciais Gemini reais |

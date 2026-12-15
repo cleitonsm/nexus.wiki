@@ -16,6 +16,7 @@ Esta wiki reúne num só lugar **para onde o projeto vai** (roteiro), **onde ele
 | Saber como uma mudança entra no projeto | [[Processo de Desenvolvimento]] |
 | Consultar as decisões técnicas | [[Decisões de Arquitetura]] |
 | Consultar as especificações | [[Especificações]] |
+| Ver a qualidade do código e como ela é medida | [[Manutenibilidade]] |
 
 ## O Nexus em uma tela
 
@@ -23,13 +24,13 @@ Esta wiki reúne num só lugar **para onde o projeto vai** (roteiro), **onde ele
 - **Respostas verificáveis** — citações `[n]` com documento, seção e página; sem evidência suficiente, o assistente diz que não sabe (fallback explícito).
 - **Conhecimento protegido** — login corporativo pelo Keycloak; toda busca filtra os grupos do usuário e só documentos ativos.
 - **Base viva** — curadores enviam, substituem e removem documentos; a ingestão é assíncrona, com OCR.
-- **Qualidade medida** — conjunto de referência, linha de base e avaliação de não regressão (recall@5 0,984 e fidelidade 0,983 na validação final).
+- **Qualidade medida** — conjunto de referência, linha de base e avaliação de não regressão (recall@5 0,984 e fidelidade 0,983 na validação final); manutenibilidade medida a cada PR, com portão no CI.
 - **Privacidade na vetorização** — embeddings, busca esparsa, reranking e OCR rodam localmente; só a pergunta e os trechos recuperados vão ao LLM.
 - **Resumidor de documentos** — assistente de sistema que resume Word, PDF e TXT pessoais e responde perguntas sobre eles.
 
 ## Situação em uma linha
 
-**MVP e Evolução RAG Enterprise concluídos** (validação final `rc8`/`rc9`, 2026-10-25). Desde então o produto evolui por SPECs curtas: 19 especificadas, 18 implementadas e 1 substituída. Detalhes em [[Status Atual]].
+**MVP e Evolução RAG Enterprise concluídos** (validação final `rc8`/`rc9`, 2026-10-25). Desde então o produto evolui por SPECs curtas: 24 especificadas, 19 implementadas, 1 substituída e 4 em rascunho (plano de melhoria da manutenibilidade). Detalhes em [[Status Atual]].
 
 ## Stack
 

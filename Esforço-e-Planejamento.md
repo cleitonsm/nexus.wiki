@@ -74,6 +74,16 @@ pie showData
     "v2.3.0 SPEC-019 + validações" : 7.5
 ```
 
+## Depois da v2.3.0
+
+| Dia | Horas (faixa) | O que aconteceu |
+|---|---:|---|
+| 15/12/2026 | 4,7 (3,6 a 5,4) | Medição de manutenibilidade e plano de melhoria (PR #70), skills reorganizadas (PR #71), ADR 0015 aceita (PR #73) e SPEC-020 (PR #74) |
+
+**SPEC-020, primeiro teste do parâmetro no processo novo.** Estimada em **5,0 h** (8 CTs × 0,36 × 1,75, porte M); realizada em **3,1 h** de relógio da sessão (13:42 a 16:49), com a validação completa antes do merge. Pelo modelo de commits, a SPEC soma só 1,0 h (0,6 a 1,2): a mutação completa (18 min), as rodadas do CI e a análise do SonarQube não geram commit, e o modelo não as enxerga. É a limitação "tempo sem commit não aparece", descrita no Método. Por isso, a partir da SPEC-020, a issue registra as horas de relógio.
+
+As horas de 15/12 ainda não entram nas tabelas acima, que vão até a v2.3.0. Elas passam a contar no fechamento da v2.4.0.
+
 ## Padrão para estimar as próximas evoluções
 
 **Horas por caso de teste.** Nas features entregues com commits ao longo do trabalho (SPEC-010, 011, 013, 016, 018 e 019), a mediana é **0,36 h por CT** (de 0,17 a 0,49). O CT é um bom estimador porque é definido na SPEC, antes do código. Linhas de código variam demais (de 0,5 a 3,3 h por mil linhas): tela e tema custam mais por linha que backend.

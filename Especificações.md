@@ -37,5 +37,10 @@
 | [017](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-edicao-de-nome-descricao-e-prompt-do-assistente.md) | Edição do assistente | RF-108 a 111 | [plano](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-017-plano-de-implementacao.md) |
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | RF-112 a 120 | [plano](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-plano-de-implementacao.md) |
 | [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT | RF-121 a 124 | — |
+| [020](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-020-medicao-continua-de-manutenibilidade.md) | Medição contínua de manutenibilidade e portão de qualidade | RF-125 a 128, RNF-42 | [plano](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-020-plano-de-implementacao.md) |
+| [021](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | LangGraph atrás de uma porta e decomposição do chat (rascunho) | RNF-43, RNF-44 | — |
+| [022](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | Store NgRx por fatia e fronteiras do frontend (rascunho) | RNF-45 | — |
+| [023](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-023-hotspots-do-backend.md) | Hotspots do backend: repositórios, portas e funções complexas (rascunho) | RNF-46 | — |
+| [024](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Testes de fronteira e reforço da mutação (rascunho) | RNF-47 | — |
 
-Nova SPEC: siga o ciclo em [[Processo de Desenvolvimento]] e use o comando `/spec-to-code <SPEC>` do Claude Code para o fluxo completo.
+Nova SPEC: siga o ciclo em [[Processo de Desenvolvimento]]. No Claude Code, a skill `conducting-nexus-specs` conduz o fluxo completo, do pedido à release, e cobra cada portão.

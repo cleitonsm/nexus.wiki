@@ -101,6 +101,7 @@ flowchart TD
 ### A7. CI, Nexus DevOps e guardas do desenvolvimento
 
 - **`ci.yml`** (todo push e PR): `ruff` (nomes indefinidos, imports sem uso, sintaxe), testes unitários, CT-46, Vitest e build do frontend, realm do Keycloak válido, Compose válido, sintaxe dos scripts e ensaio de backup e restauração.
+- **Job `maintainability`** (no `ci.yml`, SPEC-020): mede cada PR e comenta a variação contra o último resultado da `main`; bloqueia só violação de camada nova, cobertura de domínio + aplicação abaixo de 80% ou função com complexidade ciclomática acima de 20. Validado num PR descartável (#75) com uma importação de `sqlalchemy` injetada no domínio: o job ficou vermelho. Ver [[Manutenibilidade]].
 - **`nexus-devops.yml`** (ADR 0015): lint e testes; a IA diagnostica falhas, resume PRs verdes e analisa alertas. **A IA só comenta, nunca bloqueia.**
 - **Hooks do Claude Code** (`.claude/settings.json`): `guard.py` bloqueia leitura e escrita de `.env` e a edição de migração existente; `ruff_check.py` roda o `ruff` depois de cada edição de `.py`.
 - **Subagentes de revisão**: `architecture-guard` (fronteiras da Clean Architecture e ADRs) e `rag-quality-reviewer` (pipeline RAG).

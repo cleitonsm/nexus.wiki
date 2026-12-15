@@ -13,6 +13,7 @@
 - [[Arquitetura]]
 - [[RAG e Isolamento de Conhecimento]]
 - [[Validações|Validacoes]]
+- [[Manutenibilidade]]
 - [[Decisões de Arquitetura]]
 - [[Especificações]]
 
