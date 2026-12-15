@@ -62,7 +62,7 @@ Esses itens formam o milestone [v2.4.0](https://github.com/cleitonsm/nexus/miles
 
 ## Plano de melhoria da manutenibilidade ([#69](https://github.com/cleitonsm/nexus/issues/69))
 
-SPECs em rascunho, à espera das decisões do autor. Cada uma ataca um achado da medição e tem meta mensurável:
+SPECs em rascunho, à espera das decisões do autor. Cada uma ataca um achado da medição e tem meta mensurável. Ordem do épico: 024, 023, 021; a 022 pode correr em paralelo.
 
 | SPEC | Ataca | Meta |
 |---|---|---|

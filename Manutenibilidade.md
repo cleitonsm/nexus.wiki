@@ -58,9 +58,9 @@ Só regressões objetivas bloqueiam: o que já estava na linha de base não trav
 | Etapa | SPEC | Situação |
 |---|---|---|
 | 1 | SPEC-020 Medição contínua e portão de qualidade | ✅ Implementada e validada (PR #74) |
-| 2 | SPEC-021 LangGraph atrás de uma porta e decomposição do chat | Rascunho |
-| 3 | SPEC-022 Store NgRx por fatia e fronteiras do frontend | Rascunho |
-| 4 | SPEC-023 Hotspots do backend | Rascunho |
-| 5 | SPEC-024 Testes de fronteira e reforço da mutação | Rascunho |
+| 2 | SPEC-024 Testes de fronteira e reforço da mutação | Rascunho |
+| 3 | SPEC-023 Hotspots do backend | Rascunho |
+| 4 | SPEC-021 LangGraph atrás de uma porta e decomposição do chat | Rascunho |
+| 5 | SPEC-022 Store NgRx por fatia e fronteiras do frontend (pode correr em paralelo às etapas 2 a 4) | Rascunho |
 
 Metas e detalhes no [[Roteiro]]. No processo, a resposta ao achado principal já vale: o merge só acontece com todos os casos de teste validados (ver [[Processo de Desenvolvimento]]).
