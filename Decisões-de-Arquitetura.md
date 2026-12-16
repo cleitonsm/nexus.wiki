@@ -5,7 +5,7 @@ Cada decisão técnica relevante é registrada como ADR em [`docs/arquitetura/ad
 | ADR | Decisão | Status |
 |---|---|---|
 | [0001](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0001-monorepo-docker-only.md) | Monorepo e ambiente local só via Docker | Aceita |
-| [0002](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0002-clean-architecture-fastapi.md) | Clean Architecture com FastAPI | Aceita |
+| [0002](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0002-clean-architecture-fastapi.md) | Clean Architecture com FastAPI | Aceita; emendada em 2026-12-16 (SPEC-021): orquestração atrás da porta `WorkflowEngine`, sem exceção à regra de camadas |
 | [0003](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0003-qdrant-por-assistente.md) | Uma collection do Qdrant por assistente | Aceita |
 | [0004](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0004-embedding-local-sem-llm.md) | Embeddings locais, sem chamada a LLM | Aceita |
 | [0005](https://github.com/cleitonsm/nexus/blob/main/docs/arquitetura/adrs/0005-api-key-global-criptografada.md) | Chave de API global cifrada no backend | Substituída em parte pela 0013 |

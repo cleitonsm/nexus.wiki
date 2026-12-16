@@ -34,14 +34,14 @@ Decisões que cruzam várias SPECs viram [[Decisões de Arquitetura]].
 | Artefato | Numeração | Onde |
 |---|---|---|
 | Requisito funcional | RF-01 a RF-128 (do RF-64 ao RF-124, nas próprias SPECs) | [`requisitos-funcionais.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/requisitos-funcionais.md) |
-| Requisito não funcional | RNF-01 a RNF-42 (RNF-37 a 41 na SPEC-018; RNF-43 a 47 nas SPECs 021 a 024, em rascunho) | [`requisitos-nao-funcionais.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/requisitos-nao-funcionais.md) |
+| Requisito não funcional | RNF-01 a RNF-44 (RNF-37 a 41 na SPEC-018; RNF-45 a 47 nas SPECs 022 a 024, em rascunho) | [`requisitos-nao-funcionais.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/requisitos-nao-funcionais.md) |
 | Regra de negócio | RN-01 a RN-67 | [`regras-de-negocio.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/regras-de-negocio.md) |
-| Caso de teste | CT-01 a CT-165 e CT-200 (CT-166 a 175 reservados à SPEC-021) | Nas SPECs e em [`estrategia-de-testes.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/estrategia-de-testes.md) |
+| Caso de teste | CT-01 a CT-175 e CT-200 | Nas SPECs e em [`estrategia-de-testes.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/estrategia-de-testes.md) |
 | Evidência de validação | por data e rodada | [`docs/qa/relatorios/`](https://github.com/cleitonsm/nexus/tree/main/docs/qa/relatorios) |
 
 ## Regras que não se negociam
 
-- `src/domain` não importa framework, ORM, Qdrant, LangGraph nem SDK de LLM.
+- `src/domain` não importa framework, ORM, Qdrant, LangGraph nem SDK de LLM; desde a SPEC-021, `src/application` também não importa o LangGraph (porta `WorkflowEngine`).
 - Toda busca no Qdrant filtra `user_groups` e `active`; todo caso de uso de rota consulta a `AccessPolicy`.
 - Mudança de esquema = nova migração numerada; migração existente nunca é editada.
 - Nunca versionar `.env`, segredo, token ou documento real. Dados de exemplo são fictícios.

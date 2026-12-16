@@ -1,6 +1,6 @@
 # Status Atual
 
-**Atualizado em 2026-12-15** · `main` em `59e39fd` (merge do PR #74)
+**Atualizado em 2026-12-16** · `main` em `5d01105` (merge do PR #77)
 
 ## Resumo
 
@@ -9,7 +9,7 @@
 | MVP | ✅ Concluído |
 | Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
 | Evolução do produto (SPEC-010 a 019) | 🟢 10 implementadas e validadas |
-| Manutenibilidade (SPEC-020 a 024, [#69](https://github.com/cleitonsm/nexus/issues/69)) | 🟢 SPEC-020 implementada e validada; 021 a 024 em rascunho ([[Manutenibilidade]]) |
+| Manutenibilidade (SPEC-020 a 024, [#69](https://github.com/cleitonsm/nexus/issues/69)) | 🟢 SPEC-020 e SPEC-021 implementadas e validadas; 022 a 024 em rascunho ([[Manutenibilidade]]) |
 | Nexus DevOps (ADR 0015) | ✅ Em uso; ADR aceita em 2026-12-15 |
 | CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend, validação das skills e job `maintainability` (bloqueia só regressão objetiva) |
 
@@ -37,7 +37,7 @@
 | [018](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-018-resumidor-de-documentos.md) | Resumidor de documentos | ✅ Implementada e validada | — |
 | [019](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-019-continuacao-dispositivos-normativos.md) | Norma fora da base, redação antiga e ADCT (continuação da 012) | ✅ Implementada e validada | — |
 | [020](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-020-medicao-continua-de-manutenibilidade.md) | Medição contínua de manutenibilidade e portão de qualidade | ✅ Implementada e validada | — |
-| [021](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | LangGraph atrás de uma porta e decomposição do chat | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
+| [021](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | LangGraph atrás de uma porta e decomposição do chat | ✅ Implementada e validada | — |
 | [022](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | Store NgRx por fatia e fronteiras do frontend | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
 | [023](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-023-hotspots-do-backend.md) | Hotspots do backend: repositórios, portas e funções complexas | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
 | [024](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Testes de fronteira e reforço da mutação | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
@@ -59,7 +59,7 @@ A campanha final rodou sobre commits congelados e marcados com tags (RC = *relea
 | RNF-16, busca híbrida com rerank, p95 | ≤ 3 s | 0,98 s | `rc8`, V7 |
 | Cobertura de testes do backend (RNF-30) | ≥ 80% | 95% | `rc9`, V2 |
 
-**Medição mais recente** (13/12/2026, `main` `cb8d9b2`, conjunto piloto `nexus-docs`): recall@5 1,0, fidelidade 1,0, fallback 1,0, sem regressão contra a linha de base.
+**Medição mais recente** (16/12/2026, branch da SPEC-021 em `4f5775a`, conjunto piloto `nexus-docs`): recall@5 1,0, fidelidade 1,0, fallback 1,0, sem regressão contra a linha de base.
 
 Na SPEC-018: resumo gravado devolvido em menos de 1 s (RNF-37); documento de cerca de 40 mil tokens resumido em 134,9 s com os resumos em paralelo (D44), 2,7 min do envio ao "Resumir" (RNF-40, meta de 300 s; antes da D44, 357,6 s).
 
@@ -83,7 +83,7 @@ Detalhes e justificativas: README, seção [Limitações conhecidas](https://git
 | R15 Conteúdo sensível enviado ao LLM externo | Permanece; mitigado com projeto pago que não usa o conteúdo para treino |
 | R16 Injeção de prompt por documentos | Tratado no prompt; o Nexus DevOps também analisa alertas de suspeita |
 | R22 Fim de suporte do Angular | Novo; ciclo 2 |
-| R23 LangGraph na camada de aplicação | Novo; ciclo 2 |
+| R23 LangGraph na camada de aplicação | ✅ Tratado pela SPEC-021: porta `WorkflowEngine`, só a infraestrutura importa o `langgraph` |
 | R24 Vazão da ingestão em CPU (~33 trechos/s) | Novo; ciclo 2 |
 
 Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tree/main/docs/gestao-riscos).
@@ -92,6 +92,8 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-16 | [#77](https://github.com/cleitonsm/nexus/pull/77) | SPEC-021: o chat e a inferência montam seus fluxos pela porta `WorkflowEngine` e o LangGraph fica só na infraestrutura (zero violações de camada no backend); o caso de uso do chat foi dividido em serviços (WMC 98 → 36, MI 14,4 → 43,7), sem mudar o comportamento. 10 de 10 CTs |
+| 2026-12-16 | [#76](https://github.com/cleitonsm/nexus/pull/76) | Correção no relatório de validação da SPEC-020 |
 | 2026-12-15 | [#74](https://github.com/cleitonsm/nexus/pull/74) | SPEC-020: job `maintainability` no CI (mede cada PR, comenta a variação e bloqueia só regressão objetiva), perfil `qualidade` com SonarQube local (ADR 0016) e relatório de manutenibilidade a cada release. 8 de 8 CTs, 6 achados corrigidos antes do merge |
 | 2026-12-15 | [#73](https://github.com/cleitonsm/nexus/pull/73) | ADR 0015 (Nexus DevOps) aceita (#54) |
 | 2026-12-15 | [#71](https://github.com/cleitonsm/nexus/pull/71) | Skills do Claude Code reorganizadas pelo guia de boas práticas: processo SDD de ponta a ponta (`conducting-nexus-specs`), nomes no padrão, SWEBOK 4.0 mapeado |

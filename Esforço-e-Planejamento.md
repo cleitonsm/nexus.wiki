@@ -79,10 +79,13 @@ pie showData
 | Dia | Horas (faixa) | O que aconteceu |
 |---|---:|---|
 | 15/12/2026 | 4,7 (3,6 a 5,4) | Medição de manutenibilidade e plano de melhoria (PR #70), skills reorganizadas (PR #71), ADR 0015 aceita (PR #73) e SPEC-020 (PR #74) |
+| 15–16/12/2026 | 2,0 (1,6 a 2,3) | SPEC-021 (PR #77); relógio da sessão: 2,6 h |
 
 **SPEC-020, primeiro teste do parâmetro no processo novo.** Estimada em **5,0 h** (8 CTs × 0,36 × 1,75, porte M); realizada em **3,1 h** de relógio da sessão (13:42 a 16:49), com a validação completa antes do merge. Pelo modelo de commits, a SPEC soma só 1,0 h (0,6 a 1,2): a mutação completa (18 min), as rodadas do CI e a análise do SonarQube não geram commit, e o modelo não as enxerga. É a limitação "tempo sem commit não aparece", descrita no Método. Por isso, a partir da SPEC-020, a issue registra as horas de relógio.
 
-As horas de 15/12 ainda não entram nas tabelas acima, que vão até a v2.3.0. Elas passam a contar no fechamento da v2.4.0.
+**SPEC-021, refatoração.** Estimada em **6,3 h** (10 CTs × 0,36 × 1,75, porte M); realizada em **2,6 h**. A diferença vem do tipo de trabalho: os testes do chat já existiam e não mudaram, e a maior parte do tempo foi mover código e conferir. Para refatoração com rede de testes pronta, o parâmetro de 0,36 h por CT superestima; vale acompanhar nas SPECs 022 a 024 antes de ajustar.
+
+As horas de 15 e 16/12 ainda não entram nas tabelas acima, que vão até a v2.3.0. Elas passam a contar no fechamento da v2.4.0.
 
 ## Padrão para estimar as próximas evoluções
 

@@ -28,6 +28,7 @@ A v2.0.0 foi marcada no merge do PR #1, um dia antes da campanha final. A campan
 | [#53](https://github.com/cleitonsm/nexus/issues/53) | CT-88: seletor de idioma no login | até 1 h |
 | [#54](https://github.com/cleitonsm/nexus/issues/54) | Aprovar ou ajustar a ADR 0015 | ✅ aceita em 2026-12-15 (PR #73) |
 | [#72](https://github.com/cleitonsm/nexus/issues/72) | SPEC-020, medição contínua de manutenibilidade | ✅ entregue em 2026-12-15 (PR #74); 5,0 h estimadas, 3,1 h realizadas |
+| [#60](https://github.com/cleitonsm/nexus/issues/60) | SPEC-021, LangGraph atrás de uma porta e decomposição do chat | ✅ entregue em 2026-12-16 (PR #77); 6,3 h estimadas, 2,6 h realizadas |
 | [#55](https://github.com/cleitonsm/nexus/issues/55) | Citações do resumidor em documento pequeno | até 4 h |
 | [#56](https://github.com/cleitonsm/nexus/issues/56) | 401/402 do provedor de LLM como falha definitiva | até 4 h |
 | [#57](https://github.com/cleitonsm/nexus/issues/57) | Título das conversas do resumidor nos Recentes | até 2 h |

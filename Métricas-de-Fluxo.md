@@ -53,6 +53,9 @@ Em dias corridos, as mesmas SPECs-010 a 019 mostravam até 48 dias de lead time.
 | SPEC-018 | v2.2.0 | 5,2 | 15,3 | 1,9 | 5,4 | 35% | 45 |
 | SPEC-019 | v2.3.0 | 4,4 | 7,5 | 0,9 | 2,9 | 39% | 3 |
 | SPEC-020 | v2.4.0 | 4,7 | 4,7 | 0,6 | 3,1 † | 66% | 1 |
+| SPEC-021 | v2.4.0 | 2,6 | 2,6 | 0,3 | 2,6 ‡ | 100% | 1 |
+
+‡ Horas de relógio da sessão (issue #60); a rodada de validação no Docker rodou sozinha à noite, fora das horas ativas, por isso a eficiência sai 100%. O modelo de commits dá 2,0 h.
 
 † Horas de relógio da sessão registradas na issue #72; o modelo de commits dá 1,0 h (ver [[Esforço e Planejamento]]). O lead time vem do modelo de sessões, como nas outras linhas.
 
@@ -108,6 +111,7 @@ Mediana de **0,2 h ativa** (13 min) entre abrir e mesclar; 85% dos PRs em até 0
 
 - **O trabalho flui rápido; a validação espera.** Nas SPECs-010 a 019, o código chegou à `main` em 3,1 h ativas (mediana). As que deixaram testes manuais para depois (010, 013, 015, 017, 018) acumularam de 14 a 27 h ativas de outras frentes antes de fechar, com eficiência de fluxo entre 2% e 35%.
 - **Em dias de 8 h**, uma SPEC pequena ou média sai em menos de 1 dia; uma grande, em 2 a 3 dias, se a validação não ficar para depois.
+- **A SPEC-021 repetiu o padrão:** validada antes do merge, de novo sem espera entre o merge e a validação. Fez 10 CTs em 2,6 h, abaixo das 6,3 h estimadas: refatoração com os testes já existentes como rede custa menos que funcionalidade nova.
 - **A SPEC-020 foi a primeira com validação antes do merge.** O lead time total ficou igual ao lead time até o merge (4,7 h ativas, mesmo dia): não houve espera pela validação, que era a maior perda das SPECs 010 a 019. Uma SPEC só não confirma a tendência; o indicador será acompanhado nas SPECs 021 a 024.
 - **Throughput de 2,5 SPECs por dia de 8 h** vale para SPECs do tamanho das que o Nexus teve. Para planejar uma release: horas estimadas (0,36 h por CT × 1,75) ÷ 8 = dias de trabalho; ÷ 2,2 = dias de calendário no ritmo atual.
 

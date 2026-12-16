@@ -25,11 +25,13 @@ Quão fácil é mudar o Nexus sem quebrá-lo, medido pelas subcaracterísticas d
 | Modificabilidade | Entregas corrigidas depois do merge | **5 de 12 (42%)** |
 | Dívida técnica | SonarQube (SQALE) | 185 min, nota A; duplicação 0,1%; 10 code smells, 6 bugs, 0 vulnerabilidades (primeira leitura, 2026-12-15) |
 
+**Depois da SPEC-021 (16/12/2026):** violações de camada no backend 2 → **0**; `ChatWithAssistantUseCase` com WMC 98 → **36** e o arquivo com MI 14,4 → **43,7**; mutação dos módulos do chat 80,4% → **86,4%**; `infer_assistant.py`, que não tinha teste, com **86,4%**.
+
 Relatório completo: [`2026-12-15-7af9e11/resumo.md`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md).
 
 ### O que a medição mostrou
 
-- **A violação de camada é antiga.** O `langgraph` na aplicação vem do MVP; nenhuma violação nova surgiu em 19 SPECs, e o domínio nunca importou framework.
+- **A violação de camada é antiga.** O `langgraph` na aplicação vem do MVP; nenhuma violação nova surgiu em 19 SPECs, e o domínio nunca importou framework. A SPEC-021 a eliminou: desde 16/12/2026 o backend tem zero violações.
 - **Poucos arquivos concentram o risco.** `domain/interfaces.py`, `infrastructure/database/repositories.py`, a loja NgRx (`nexus.effects`, `nexus.reducer`) e o caso de uso do chat juntam muita mudança e muita complexidade.
 - **A loja NgRx é única.** Os cinco arquivos dela mudam juntos em 81% a 97% dos commits: toda SPEC com tela mexe em todos.
 - **Os limites quase não têm teste de fronteira.** O mutante que mais sobrevive troca uma constante (tamanho máximo, valor padrão).
@@ -60,7 +62,7 @@ Só regressões objetivas bloqueiam: o que já estava na linha de base não trav
 | 1 | SPEC-020 Medição contínua e portão de qualidade | ✅ Implementada e validada (PR #74) |
 | 2 | SPEC-024 Testes de fronteira e reforço da mutação | Rascunho |
 | 3 | SPEC-023 Hotspots do backend | Rascunho |
-| 4 | SPEC-021 LangGraph atrás de uma porta e decomposição do chat | Rascunho |
+| 4 | SPEC-021 LangGraph atrás de uma porta e decomposição do chat | ✅ Implementada e validada (PR #77), antes das etapas 2 e 3 por escolha do autor |
 | 5 | SPEC-022 Store NgRx por fatia e fronteiras do frontend (pode correr em paralelo às etapas 2 a 4) | Rascunho |
 
 Metas e detalhes no [[Roteiro]]. No processo, a resposta ao achado principal já vale: o merge só acontece com todos os casos de teste validados (ver [[Processo de Desenvolvimento]]).
