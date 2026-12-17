@@ -27,6 +27,8 @@ Quão fácil é mudar o Nexus sem quebrá-lo, medido pelas subcaracterísticas d
 
 **Depois da SPEC-021 (16/12/2026):** violações de camada no backend 2 → **0**; `ChatWithAssistantUseCase` com WMC 98 → **36** e o arquivo com MI 14,4 → **43,7**; mutação dos módulos do chat 80,4% → **86,4%**; `infer_assistant.py`, que não tinha teste, com **86,4%**.
 
+**Depois da SPEC-024 (17/12/2026):** mutação do domínio 78,8% → **92,4%** e da aplicação 74,3% → **88,3%** (metas 85% e 80%), cobertura 97,3%, só com testes. 316 dos mutantes mortos a mais vêm de um teste de regra (`frozen` e `slots` em todo dataclass, ADR 0002); os testes de fronteira mataram outros 97. Sem a regra, ficaria 83,4% e 76,3%. Cinco equivalentes aprovados pelo autor; o resultado não depende deles ([validação](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-16-spec-024/LEIAME.md)).
+
 Relatório completo: [`2026-12-15-7af9e11/resumo.md`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md).
 
 ### O que a medição mostrou
@@ -60,7 +62,7 @@ Só regressões objetivas bloqueiam: o que já estava na linha de base não trav
 | Etapa | SPEC | Situação |
 |---|---|---|
 | 1 | SPEC-020 Medição contínua e portão de qualidade | ✅ Implementada e validada (PR #74) |
-| 2 | SPEC-024 Testes de fronteira e reforço da mutação | Rascunho |
+| 2 | SPEC-024 Testes de fronteira e reforço da mutação | ✅ Implementada e validada (PR #79) |
 | 3 | SPEC-023 Hotspots do backend | Rascunho |
 | 4 | SPEC-021 LangGraph atrás de uma porta e decomposição do chat | ✅ Implementada e validada (PR #77), antes das etapas 2 e 3 por escolha do autor |
 | 5 | SPEC-022 Store NgRx por fatia e fronteiras do frontend (pode correr em paralelo às etapas 2 a 4) | Rascunho |

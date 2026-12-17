@@ -15,7 +15,7 @@ timeline
     Evolução RAG Enterprise (out/2026) : SPEC-001 Avaliação e linha de base : SPEC-002 Recuperação semântica : SPEC-003 Híbrida, reranking e citações : SPEC-004 Keycloak e acesso por grupos : SPEC-005 Ingestão assíncrona e ciclo de vida : SPEC-006 Operação e governança : Validação final rc8/rc9
     Evolução do produto (out-dez/2026) : SPEC-010 a 017 Navegação, tema, normativos, chaves de LLM, exclusão, barra lateral, acesso rápido, edição : SPEC-018 Resumidor de documentos : SPEC-019 Norma fora da base, redação antiga e ADCT
     DevOps com GenAI (nov-dez/2026) : ADR 0015 Nexus DevOps (aceita em dez/2026)
-    Manutenibilidade (dez/2026) : Medição ISO/IEC 25010 : Processo SDD com validação antes do merge : SPEC-020 Medição contínua e portão de qualidade : SPEC-021 LangGraph atrás de uma porta : SPEC-022 a 024 Correções (planejadas)
+    Manutenibilidade (dez/2026) : Medição ISO/IEC 25010 : Processo SDD com validação antes do merge : SPEC-020 Medição contínua e portão de qualidade : SPEC-021 LangGraph atrás de uma porta : SPEC-024 Testes de fronteira e mutação : SPEC-022 e 023 Correções (planejadas)
     Ciclo 2 : Desempenho da indexação : Arquitetura e manutenção : Lacunas aceitas
 ```
 
@@ -69,7 +69,7 @@ SPECs em rascunho, à espera das decisões do autor. Cada uma ataca um achado da
 | [021](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | `langgraph` na camada de aplicação (RNF-11, risco R23) e o caso de uso do chat (WMC 98) | zero violações de camada no backend ✅ entregue (PR #77) |
 | [022](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | Loja NgRx única: cinco arquivos mudam juntos em 81% a 97% dos commits | store por fatia; zero violações no frontend |
 | [023](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-023-hotspots-do-backend.md) | `repositories.py` (MI 3,5), `interfaces.py` e funções complexas | nenhum módulo com MI abaixo de 10 |
-| [024](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Limites sem teste de fronteira (operador de constante é o que mais sobrevive) | mutação de 85% no domínio e 80% na aplicação |
+| [024](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Limites sem teste de fronteira (operador de constante é o que mais sobrevive) | mutação de 85% no domínio e 80% na aplicação; ✅ feito: 92,4% e 88,3% (PR #79) |
 
 ## Ciclo 2 (candidatos)
 
