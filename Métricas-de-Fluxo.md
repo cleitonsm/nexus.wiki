@@ -111,6 +111,7 @@ Mediana de **0,2 h ativa** (13 min) entre abrir e mesclar; 85% dos PRs em até 0
 
 - **O trabalho flui rápido; a validação espera.** Nas SPECs-010 a 019, o código chegou à `main` em 3,1 h ativas (mediana). As que deixaram testes manuais para depois (010, 013, 015, 017, 018) acumularam de 14 a 27 h ativas de outras frentes antes de fechar, com eficiência de fluxo entre 2% e 35%.
 - **Em dias de 8 h**, uma SPEC pequena ou média sai em menos de 1 dia; uma grande, em 2 a 3 dias, se a validação não ficar para depois.
+- **A SPEC-023 validou em duas rodadas antes do merge.** A rodada 1 acusou queda de fidelidade num item da avaliação e três falhas do Playwright; a rodada 2 mostrou que eram ruído do juiz LLM e instabilidade do login, e o merge saiu no mesmo dia, sem correção depois.
 - **A SPEC-024 também validou antes do merge** (mutação e unitários na branch), com merge no dia seguinte por decisão do autor. Como as horas ativas só têm o mínimo comprovado (2,9 h), ela fica fora da tabela acima.
 - **A SPEC-021 repetiu o padrão:** validada antes do merge, de novo sem espera entre o merge e a validação. Fez 10 CTs em 2,6 h, abaixo das 6,3 h estimadas: refatoração com os testes já existentes como rede custa menos que funcionalidade nova.
 - **A SPEC-020 foi a primeira com validação antes do merge.** O lead time total ficou igual ao lead time até o merge (4,7 h ativas, mesmo dia): não houve espera pela validação, que era a maior perda das SPECs 010 a 019. Uma SPEC só não confirma a tendência; o indicador será acompanhado nas SPECs 021 a 024.

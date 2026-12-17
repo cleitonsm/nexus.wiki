@@ -9,7 +9,7 @@
 | MVP | ✅ Concluído |
 | Evolução RAG Enterprise (SPEC-001 a 009) | ✅ Concluída e validada (`rc8`/`rc9`, 2026-10-25) |
 | Evolução do produto (SPEC-010 a 019) | 🟢 10 implementadas e validadas |
-| Manutenibilidade (SPEC-020 a 024, [#69](https://github.com/cleitonsm/nexus/issues/69)) | 🟢 SPEC-020, 021 e 024 implementadas e validadas; 022 e 023 em rascunho ([[Manutenibilidade]]) |
+| Manutenibilidade (SPEC-020 a 024, [#69](https://github.com/cleitonsm/nexus/issues/69)) | 🟢 SPEC-020, 021, 023 e 024 implementadas e validadas; 022 em rascunho ([[Manutenibilidade]]) |
 | Nexus DevOps (ADR 0015) | ✅ Em uso; ADR aceita em 2026-12-15 |
 | CI (`ci.yml`) | Lint (ruff), testes unitários do backend, testes e build do frontend, validação das skills e job `maintainability` (bloqueia só regressão objetiva) |
 
@@ -39,7 +39,7 @@
 | [020](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-020-medicao-continua-de-manutenibilidade.md) | Medição contínua de manutenibilidade e portão de qualidade | ✅ Implementada e validada | — |
 | [021](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-021-langgraph-atras-de-porta-e-decomposicao-do-chat.md) | LangGraph atrás de uma porta e decomposição do chat | ✅ Implementada e validada | — |
 | [022](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-022-store-ngrx-por-fatia-e-fronteiras-do-frontend.md) | Store NgRx por fatia e fronteiras do frontend | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
-| [023](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-023-hotspots-do-backend.md) | Hotspots do backend: repositórios, portas e funções complexas | 📝 Rascunho (plano de melhoria, [#69](https://github.com/cleitonsm/nexus/issues/69)) | decisões do autor |
+| [023](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-023-hotspots-do-backend.md) | Hotspots do backend: repositórios, portas e funções complexas | ✅ Implementada e validada |
 | [024](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/SPEC-024-testes-de-fronteira-e-reforco-de-mutacao.md) | Testes de fronteira e reforço da mutação | ✅ Implementada e validada |
 
 Fonte: [`docs/especificacao/specs/README.md`](https://github.com/cleitonsm/nexus/blob/main/docs/especificacao/specs/README.md).
@@ -92,6 +92,7 @@ Registro completo: [`docs/gestao-riscos/`](https://github.com/cleitonsm/nexus/tr
 
 | Data | PR | Entrega |
 |---|---|---|
+| 2026-12-17 | [#82](https://github.com/cleitonsm/nexus/pull/82) | SPEC-023: `interfaces.py` em `domain/ports/` e `repositories.py` (MI 3,5) em módulos por agregado, com os imports antigos mantidos; 28 funções acima dos limites → 0; menor MI do backend **11,1**; duplicação da `api` 5,83% → **2,17%** |
 | 2026-12-17 | [#79](https://github.com/cleitonsm/nexus/pull/79) | SPEC-024: testes de fronteira e a regra de registros imutáveis levam a mutação do domínio de 78,8% a **92,4%** e da aplicação de 74,3% a **88,3%**, sem mudar código de produção; `mutate.py --sempre` para testes de regra |
 | 2026-12-16 | [#77](https://github.com/cleitonsm/nexus/pull/77) | SPEC-021: o chat e a inferência montam seus fluxos pela porta `WorkflowEngine` e o LangGraph fica só na infraestrutura (zero violações de camada no backend); o caso de uso do chat foi dividido em serviços (WMC 98 → 36, MI 14,4 → 43,7), sem mudar o comportamento. 10 de 10 CTs |
 | 2026-12-16 | [#76](https://github.com/cleitonsm/nexus/pull/76) | Correção no relatório de validação da SPEC-020 |

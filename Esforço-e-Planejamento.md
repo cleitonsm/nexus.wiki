@@ -81,10 +81,13 @@ pie showData
 | 15/12/2026 | 4,7 (3,6 a 5,4) | Medição de manutenibilidade e plano de melhoria (PR #70), skills reorganizadas (PR #71), ADR 0015 aceita (PR #73) e SPEC-020 (PR #74) |
 | 15–16/12/2026 | 2,0 (1,6 a 2,3) | SPEC-021 (PR #77); relógio da sessão: 2,6 h |
 | 16/12/2026 | 2,9 (mínimo) | SPEC-024 (PR #79); relógio da sessão, só os blocos comprovados |
+| 17/12/2026 | 4,2 | SPEC-023 (PR #82); relógio da sessão, das 09:41 às 13:52 |
 
 **SPEC-020, primeiro teste do parâmetro no processo novo.** Estimada em **5,0 h** (8 CTs × 0,36 × 1,75, porte M); realizada em **3,1 h** de relógio da sessão (13:42 a 16:49), com a validação completa antes do merge. Pelo modelo de commits, a SPEC soma só 1,0 h (0,6 a 1,2): a mutação completa (18 min), as rodadas do CI e a análise do SonarQube não geram commit, e o modelo não as enxerga. É a limitação "tempo sem commit não aparece", descrita no Método. Por isso, a partir da SPEC-020, a issue registra as horas de relógio.
 
 **SPEC-021, refatoração.** Estimada em **6,3 h** (10 CTs × 0,36 × 1,75, porte M); realizada em **2,6 h**. A diferença vem do tipo de trabalho: os testes do chat já existiam e não mudaram, e a maior parte do tempo foi mover código e conferir. Para refatoração com rede de testes pronta, o parâmetro de 0,36 h por CT superestima; vale acompanhar nas SPECs 022 a 024 antes de ajustar.
+
+**SPEC-023, refatoração de hotspots.** Estimada em **4,4 h** (7 CTs × 0,36 × 1,75, porte M); realizadas **4,2 h**. Metade do tempo (2,0 h) foi validação na pilha Docker, em duas rodadas: a segunda serviu para separar o ruído do juiz LLM de uma regressão real. Ao contrário das SPECs 021 e 024, a conta por CT acertou, porque a validação pesou mais que o código.
 
 **SPEC-024, só testes.** Estimada em **5,0 h** (8 CTs × 0,36 × 1,75, porte M); registradas **2,9 h** como mínimo comprovado (10:16 a 11:55 e 18:20 a 19:30). O intervalo entre os blocos misturou a escrita dos testes com uma pausa da sessão e ficou fora da conta, então o real fica entre 2,9 h e a estimativa. Boa parte do tempo foi máquina: cada mutação completa de domínio e aplicação leva cerca de 20 minutos.
 
