@@ -82,10 +82,13 @@ pie showData
 | 15–16/12/2026 | 2,0 (1,6 a 2,3) | SPEC-021 (PR #77); relógio da sessão: 2,6 h |
 | 16/12/2026 | 2,9 (mínimo) | SPEC-024 (PR #79); relógio da sessão, só os blocos comprovados |
 | 17/12/2026 | 4,2 | SPEC-023 (PR #82); relógio da sessão, das 09:41 às 13:52 |
+| 17 e 18/12/2026 | 3,8 | SPEC-022 (PRs #85 a #90 e #92); sessão ativa, sem as 2 h de espera pelo autor |
 
 **SPEC-020, primeiro teste do parâmetro no processo novo.** Estimada em **5,0 h** (8 CTs × 0,36 × 1,75, porte M); realizada em **3,1 h** de relógio da sessão (13:42 a 16:49), com a validação completa antes do merge. Pelo modelo de commits, a SPEC soma só 1,0 h (0,6 a 1,2): a mutação completa (18 min), as rodadas do CI e a análise do SonarQube não geram commit, e o modelo não as enxerga. É a limitação "tempo sem commit não aparece", descrita no Método. Por isso, a partir da SPEC-020, a issue registra as horas de relógio.
 
 **SPEC-021, refatoração.** Estimada em **6,3 h** (10 CTs × 0,36 × 1,75, porte M); realizada em **2,6 h**. A diferença vem do tipo de trabalho: os testes do chat já existiam e não mudaram, e a maior parte do tempo foi mover código e conferir. Para refatoração com rede de testes pronta, o parâmetro de 0,36 h por CT superestima; vale acompanhar nas SPECs 022 a 024 antes de ajustar.
+
+**SPEC-022, store por fatia.** Estimada em **5,7 h** (9 CTs × 0,36 × 1,75, porte M); realizadas **3,8 h** (−33%). A divisão foi mecânica, com um script que movia eventos, estado, efeitos e seletores de cada assunto, e o CI fez o papel dos testes locais. Quase metade do tempo (1,7 h) foi validação: 6 rodadas na pilha Docker, uma por PR. Lição para SPECs de refatoração com script: a conta por CT superestima o código, e o que pesa é o número de rodadas de validação.
 
 **SPEC-023, refatoração de hotspots.** Estimada em **4,4 h** (7 CTs × 0,36 × 1,75, porte M); realizadas **4,2 h**. Metade do tempo (2,0 h) foi validação na pilha Docker, em duas rodadas: a segunda serviu para separar o ruído do juiz LLM de uma regressão real. Ao contrário das SPECs 021 e 024, a conta por CT acertou, porque a validação pesou mais que o código.
 

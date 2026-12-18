@@ -29,6 +29,8 @@ Quão fácil é mudar o Nexus sem quebrá-lo, medido pelas subcaracterísticas d
 
 **Depois da SPEC-024 (17/12/2026):** mutação do domínio 78,8% → **92,4%** e da aplicação 74,3% → **88,3%** (metas 85% e 80%), cobertura 97,3%, só com testes. 316 dos mutantes mortos a mais vêm de um teste de regra (`frozen` e `slots` em todo dataclass, ADR 0002); os testes de fronteira mataram outros 97. Sem a regra, ficaria 83,4% e 76,3%. Cinco equivalentes aprovados pelo autor; o resultado não depende deles ([validação](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-16-spec-024/LEIAME.md)).
 
+**Depois da SPEC-022 (18/12/2026):** a fatia NgRx única `nexus.*`, com 100 eventos, reducer de 869 linhas e effects de 906, virou 6 fatias por assunto (`ui`, `home`, `admin`, `documents`, `assistants` e `conversations`), cada uma com o serviço HTTP próprio. O frontend ficou com **0** violações de pasta (eram 2), **0** funções acima de ciclomática 10 ou cognitiva 15 (eram 3) e o maior arquivo da store com **322** linhas. Nenhuma tela, texto ou chamada HTTP mudou ([validação](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-17-spec-022-pr6/LEIAME.md)).
+
 **Depois da SPEC-023 (17/12/2026):** os dois maiores hotspots do backend foram divididos sem mudar comportamento. `interfaces.py` virou `domain/ports/` com 5 módulos, e `repositories.py` virou 5 módulos por agregado. As 28 funções acima de ciclomática 10 ou cognitiva 15 caíram para 0, e o menor MI de módulo subiu de 3,5 para **11,1**. A duplicação da `api` caiu de 5,83% para **2,17%**; a da infraestrutura agora é medida sem as migrações, que não podem ser editadas, e ficou em 1,93%. A mutação ficou em 92,5% no domínio e 88,5% na aplicação ([validação](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/2026-12-17-spec-023/LEIAME.md)).
 
 Relatório completo: [`2026-12-15-7af9e11/resumo.md`](https://github.com/cleitonsm/nexus/blob/main/docs/qa/relatorios/manutenibilidade/2026-12-15-7af9e11/resumo.md).
@@ -67,6 +69,6 @@ Só regressões objetivas bloqueiam: o que já estava na linha de base não trav
 | 2 | SPEC-024 Testes de fronteira e reforço da mutação | ✅ Implementada e validada (PR #79) |
 | 3 | SPEC-023 Hotspots do backend | ✅ Implementada e validada (PR #82) |
 | 4 | SPEC-021 LangGraph atrás de uma porta e decomposição do chat | ✅ Implementada e validada (PR #77), antes das etapas 2 e 3 por escolha do autor |
-| 5 | SPEC-022 Store NgRx por fatia e fronteiras do frontend (pode correr em paralelo às etapas 2 a 4) | Rascunho |
+| 5 | SPEC-022 Store NgRx por fatia e fronteiras do frontend (pode correr em paralelo às etapas 2 a 4) | ✅ Implementada e validada (PRs #85 a #90 e #92) |
 
 Metas e detalhes no [[Roteiro]]. No processo, a resposta ao achado principal já vale: o merge só acontece com todos os casos de teste validados (ver [[Processo de Desenvolvimento]]).
